@@ -4,6 +4,7 @@
 ![Downloads](https://img.shields.io/github/downloads/jayjojayson/bms-battery-cells-card/total?label=Downloads&color=blue)
 ![last commit](https://img.shields.io/github/last-commit/jayjojayson/bms-battery-cells-card)
 [![README English](https://img.shields.io/badge/README-Eng-orange)](https://github.com/jayjojayson/bms-battery-cells-card/blob/main/README.md)
+[![README Polski](https://img.shields.io/badge/README-PL-red)](https://github.com/jayjojayson/bms-battery-cells-card/blob/main/docs/README-pl.md)
 [![stars](https://img.shields.io/github/stars/jayjojayson/bms-battery-cells-card)](https://github.com/jayjojayson/bms-battery-cells-card/stargazers)
 
 # BMS Battery Cells Card
