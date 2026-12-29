@@ -29,6 +29,7 @@ Wenn euch die custom Card gefällt, würde ich mich sehr über eine Sternebewert
   - 📋 **Tabellenansicht:** Kompaktes Raster nur mit Zahlenwerten (ohne Balken)
   - 📃 **Listenansicht:** Horizontales Layout für eine listenartige Darstellung
   - 🎛️ **Detailansicht:** Ein vollständiges BMS-Dashboard
+  - 📦 **Akku-Ansicht:** Der Akku als stehender Schrank oder liegende Kiste in Perspektive, mit Füllstand je Zelle und animiertem Balancing
 - **Kompaktmodus:** Option, die Balken auszublenden und nur Header-Statistiken anzuzeigen
 - **Animationen:** Lade- (Power in) und Entladeanimationen (Power out) auf den Zellbalken
 
@@ -73,6 +74,12 @@ standard-view:
 detailed view:
 
 <img width="96%" height="auto" alt="image" src="https://github.com/jayjojayson/bms-battery-cells-card/blob/main/docs/bms-battery-cells-card-detailed-view.png" />
+
+---
+
+Akku-Ansicht (Beispieldaten):
+
+<img width="96%" height="auto" alt="image" src="https://github.com/jayjojayson/bms-battery-cells-card/blob/main/docs/bms-battery-cells-card-battery-view.png" />
 
 ---
 
@@ -164,6 +171,15 @@ Obwohl die UI-Konfiguration empfohlen wird, kann die Karte auch manuell über de
 | `cell_gap`                | `number`  | Nein         | Abstand zwischen einzelnen Zellen in Pixeln.                    | `4`                 |
 | `show_values`             | `boolean` | Nein         | Zeigt die exakten Zellspannungen als Text an.                   | `true`              |
 | `show_values_on_top`      | `boolean` | Nein         | Zeigt Statistikwerte oberhalb der Icons an.                     | `false`             |
+| `show_as_table`           | `boolean` | Nein         | Tabellenansicht: nur Zahlen, keine Balken. Balancierende Zellen erhalten einen orangefarbenen Rahmen. | `false` |
+| `show_battery_view`       | `boolean` | Nein         | Akku-Ansicht: zeichnet den Akku perspektivisch mit allen Zellen im Gehäuse (ersetzt Balken/Tabelle). | `false` |
+| `battery_shape`           | `string`  | Nein         | Akku-Ansicht: `standing` (stehend, Schrank) oder `lying` (liegend, Kiste). | `standing` |
+| `battery_columns`         | `number`  | Nein         | Akku-Ansicht: Zellen pro Reihe, `0` = automatisch.              | `0`                 |
+| `battery_case_color`      | `string`  | Nein         | Akku-Ansicht: Gehäusefarbe (Hex).                               | `#3b4754`           |
+| `balance_type`            | `string`  | Nein         | Akku-Ansicht: `active` (Ladung fließt von Zelle zu Zelle) oder `passive` (Wärme steigt an der Zelle auf). | `active` |
+| `show_balance_icon`       | `boolean` | Nein         | Blitzsymbol an balancierenden Zellen (Tabelle und Akku-Ansicht). | `true`             |
+| `cells[].balance_entity`  | `string`  | Nein         | Balancer-Sensor der Zelle (`on`, `true`, `1`, `balancing` oder `active` = balanciert). | |
+| `stat_balance_entity`     | `string`  | Nein         | Globaler Balancer. Ohne Sensoren je Zelle werden die höchste und die niedrigste Zelle markiert, solange er an ist. | |
 | `enable_animations`       | `boolean` | Nein         | Aktiviert Lade- und Entlade-Animationen.                        | `true`              |
 | `min_voltage`             | `number`  | Nein         | Minimale Zellspannung für die Skalierung.                       | `2.60`              |
 | `max_voltage`             | `number`  | Nein         | Maximale Zellspannung für die Skalierung.                       | `3.65`              |

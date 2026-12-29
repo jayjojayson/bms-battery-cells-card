@@ -17,7 +17,7 @@ Kartę można w pełni skonfigurować z poziomu edytora wizualnego w interfejsie
 Wymagasz odpowiednich encji z systemu BMS (np. Victron, JK-BMS, Daly, Seplos, JBD), które udostępniają napięcia ogniw w Home Assistantcie.
 Zwykłe akumulatory (np. AGM i podobne 12 V, 24 V lub 48 V) również działają, o ile masz w Home Assistantcie odpowiednie encje.
 
-Obsługiwane języki karty to angielski, niemiecki, francuski, grecki oraz polski. Jeśli potrzebujesz także innych języków, daj znać.
+Obsługiwane języki karty to angielski, niemiecki, francuski, grecki, hiszpański oraz polski. Jeśli potrzebujesz także innych języków, daj znać.
 
 Jeśli podoba Ci się ta karta, będę bardzo wdzięczny za gwiazdkę ⭐. Dzięki 🤗
 
@@ -31,6 +31,7 @@ Jeśli podoba Ci się ta karta, będę bardzo wdzięczny za gwiazdkę ⭐. Dzię
   - 📋 **Widok tabeli:** kompaktowa siatka pokazująca tylko wartości liczbowe (bez słupków)
   - 📃 **Widok listy:** układ poziomy przypominający listę
   - 🎛️ **Widok szczegółowy:** pełny panel diagnostyczny BMS
+  - 📦 **Widok baterii:** akumulator w perspektywie jako stojąca szafa lub leżąca skrzynia, z poziomem naładowania ogniw i animowanym balansowaniem
 - **Tryb kompaktowy:** opcja ukrycia słupków i wyświetlenia wyłącznie statystyk w nagłówku
 - **Animacje:** animacje ładowania (pobór mocy) i rozładowywania (odawanie mocy) na słupkach ogniw
 
@@ -73,6 +74,12 @@ Jeśli podoba Ci się ta karta, będę bardzo wdzięczny za gwiazdkę ⭐. Dzię
 widok szczegółowy:
 
 <img width="96%" height="auto" alt="image" src="https://github.com/jayjojayson/bms-battery-cells-card/blob/main/docs/bms-battery-cells-card-detailed-view.png" />
+
+---
+
+widok baterii (przykładowe dane):
+
+<img width="96%" height="auto" alt="image" src="https://github.com/jayjojayson/bms-battery-cells-card/blob/main/docs/bms-battery-cells-card-battery-view.png" />
 
 ---
 
@@ -164,6 +171,15 @@ Choć zalecana jest konfiguracja przez interfejs, kartę można skonfigurować r
 | `cell_gap`                            | `number`  | Nie      | Odstęp między poszczególnymi ogniwami (px).                                                                  | `4`                        |
 | `show_values`                         | `boolean` | Nie      | Wyświetlaj wartości napięć wewnątrz każdego ogniwa.                                                          | `true`                     |
 | `show_values_on_top`                  | `boolean` | Nie      | Wyświetlaj wartości statystyk nad ikonami zamiast w jednej linii z nimi.                                       | `false`                    |
+| `show_as_table`                       | `boolean` | Nie      | Widok tabeli: same liczby, bez słupków. Balansowane ogniwa otrzymują pomarańczową ramkę. | `false` |
+| `show_battery_view`                   | `boolean` | Nie      | Widok baterii: rysuje akumulator w perspektywie ze wszystkimi ogniwami (zamiast słupków/tabeli). | `false` |
+| `battery_shape`                       | `string`  | Nie      | Widok baterii: `standing` (stojąca szafa) lub `lying` (leżąca skrzynia). | `standing` |
+| `battery_columns`                     | `number`  | Nie      | Widok baterii: liczba ogniw w rzędzie, `0` = automatycznie. | `0` |
+| `battery_case_color`                  | `string`  | Nie      | Widok baterii: kolor obudowy (HEX). | `#3b4754` |
+| `balance_type`                        | `string`  | Nie      | Widok baterii: `active` (ładunek płynie między ogniwami) lub `passive` (nadmiar zamienia się w ciepło). | `active` |
+| `show_balance_icon`                   | `boolean` | Nie      | Ikona błyskawicy na balansowanych ogniwach (tabela i widok baterii). | `true` |
+| `cells[].balance_entity`              | `string`  | Nie      | Czujnik balansera ogniwa (`on`, `true`, `1`, `balancing` lub `active` = balansowanie). | |
+| `stat_balance_entity`                 | `string`  | Nie      | Balanser globalny. Bez czujników dla ogniw wyróżniane są ogniwa o najwyższym i najniższym napięciu. | |
 | `enable_animations`                   | `boolean` | Nie      | Włączaj animacje ładowania i rozładowywania.                                                                 | `true`                     |
 | `min_voltage`                         | `number`  | Nie      | Minimalne napięcie ogniwa do skalowania.                                                                     | `2.60`                     |
 | `max_voltage`                         | `number`  | Nie      | Maksymalne napięcie ogniwa do skalowania.                                                                    | `3.65`                     |

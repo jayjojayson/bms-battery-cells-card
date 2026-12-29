@@ -5,6 +5,7 @@ import fr from './lang-fr.js';
 import gr from './lang-gr.js';
 import pl from './lang-pl.js';
 import './chart.umd.min.js';
+import { BatteryScene } from './battery-view.js';
 
 // Helper um LitElement sicher zu laden
 const LitElement = customElements.get("ha-lit-element") || Object.getPrototypeOf(customElements.get("home-assistant-main"));
@@ -22,6 +23,8 @@ const switchSelector = { entity: { domain: ["switch", "input_boolean", "input_se
 const textSelector = { text: {} };
 const voltageSelector = { number: { min: 0, max: 5, step: 0.01, mode: "box", unit_of_measurement: "V" } };
 const opacitySelector = { number: { min: 0, max: 1, step: 0.05, mode: "slider" } };
+const columnsSelector = { number: { min: 0, max: 16, step: 1, mode: "box" } };
+const optionSelector = (options) => ({ select: { options, mode: "dropdown" } });
 const colorSelector = (options) => ({ select: { options, custom_value: true, mode: "dropdown" } });
 
 // Domains, bei denen eigene EIN/AUS-Werte sinnvoll sind (Auswahllisten statt on/off)
@@ -277,6 +280,9 @@ class BmsBatteryCellsCardEditor extends LitElement {
     const detailed = !!c.show_detailed_view;
     // Die Balken-Optionen gelten auch für die Standardansicht unterhalb der Detailansicht
     const showBarOptions = !detailed || !!c.show_standard_in_detail;
+    // Akku-Ansicht ersetzt Balken/Tabelle -> deren Optionen ausblenden
+    const battery = showBarOptions && !!c.show_battery_view;
+    const table = showBarOptions && !battery && !!c.show_as_table;
 
     return html`
       <div class="card-config">
@@ -303,11 +309,28 @@ class BmsBatteryCellsCardEditor extends LitElement {
               ${this._renderSelector('editor.max_voltage', 'max_voltage', voltageSelector, 3.65)}
             </div>
             ${!detailed ? this._renderSwitch('editor.show_header_values', 'show_values_on_top') : ''}
-            ${this._renderSwitch('editor.show_as_table', 'show_as_table')}
-            ${this._renderSwitch('editor.hide_bars', 'hide_bars')}
-            ${this._renderSwitch('editor.horizontal_layout', 'horizontal_layout')}
-            ${this._renderSwitch('editor.show_legend', 'show_legend', true)}
-            ${this._renderSwitch('editor.thick_borders', 'thicker_borders')}
+            ${this._renderSwitch('editor.show_battery_view', 'show_battery_view')}
+            ${battery ? html`
+              <div class="grid-2">
+                ${this._renderSelector('editor.battery_shape', 'battery_shape', optionSelector([
+                  { value: 'standing', label: this._localize('editor.shape_standing') },
+                  { value: 'lying', label: this._localize('editor.shape_lying') },
+                ]), 'standing')}
+                ${this._renderSelector('editor.balance_type', 'balance_type', optionSelector([
+                  { value: 'active', label: this._localize('editor.balance_active') },
+                  { value: 'passive', label: this._localize('editor.balance_passive') },
+                ]), 'active')}
+                ${this._renderSelector('editor.battery_columns', 'battery_columns', columnsSelector, 0)}
+                ${this._renderColorField('editor.battery_case_color', 'battery_case_color', '#3b4754')}
+              </div>
+            ` : html`
+              ${this._renderSwitch('editor.show_as_table', 'show_as_table')}
+              ${this._renderSwitch('editor.hide_bars', 'hide_bars')}
+              ${this._renderSwitch('editor.horizontal_layout', 'horizontal_layout')}
+              ${this._renderSwitch('editor.show_legend', 'show_legend', true)}
+              ${this._renderSwitch('editor.thick_borders', 'thicker_borders')}
+            `}
+            ${battery || table ? this._renderSwitch('editor.show_balance_icon', 'show_balance_icon', true) : ''}
             ${this._renderSwitch('editor.enable_animations', 'enable_animations', true)}
             ${this._renderSwitch('editor.show_cell_voltages', 'show_values', true)}
             ${this._renderSwitch('editor.show_min_max', 'show_min_max', true)}
@@ -316,8 +339,10 @@ class BmsBatteryCellsCardEditor extends LitElement {
 
             <span class="sub-header">${this._localize('editor.colors')}</span>
             <div class="grid-2">
-              ${this._renderColorSelect('editor.cell_background_color', 'cell_background_color', ['gradient'], 'gradient', '#1c1c1e')}
-              ${this._renderSelector('editor.cell_background_opacity', 'cell_background_opacity', opacitySelector, 0.25)}
+              ${!battery ? html`
+                ${this._renderColorSelect('editor.cell_background_color', 'cell_background_color', ['gradient'], 'gradient', '#1c1c1e')}
+                ${this._renderSelector('editor.cell_background_opacity', 'cell_background_opacity', opacitySelector, 0.25)}
+              ` : ''}
               ${this._renderColorSelect('editor.cell_bar_color', 'cell_bar_color', ['range', 'delta'], 'range', '#43a047')}
               ${this._renderSelector('editor.cell_bar_opacity', 'cell_bar_opacity', opacitySelector, 0.6)}
               ${c.cell_bar_color === 'delta' ? html`
@@ -336,6 +361,7 @@ class BmsBatteryCellsCardEditor extends LitElement {
           ${this._renderEntitySelector('editor.current', 'total_current_entity', sensorSelector)}
           ${this._renderEntitySelector('editor.drift', 'cell_diff_sensor', sensorSelector)}
           ${this._renderEntitySelector('editor.temp', 'temp_entity', sensorSelector)}
+          ${!detailed && (battery || table) ? this._renderStateEntity('editor.stat_balance', 'stat_balance_entity', 'stat_balance_on', 'stat_balance_off') : ''}
 
           ${detailed ? html`
             <div class="detailed-options">
@@ -389,7 +415,7 @@ if (!customElements.get("bms-battery-cells-card-editor")) {
 }
 
 console.log(
-  "%c🔋 BMS Battery Cells Card v_2.0 loaded",
+  "%c🔋 BMS Battery Cells Card v_2.1 loaded",
   "background: #2ecc71; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold;"
 );
 
@@ -428,6 +454,7 @@ class BmsBatteryCellsCard extends HTMLElement {
 
     getCardSize() {
         if (this._config?.show_detailed_view) return 10;
+        if (this._config?.show_battery_view) return 8;
         return Math.max(2, Math.round((this._config?.card_height || 380) / 50));
     }
 
@@ -485,6 +512,12 @@ class BmsBatteryCellsCard extends HTMLElement {
             hide_bars: false,
             horizontal_layout: false,
             show_as_table: false,
+            show_battery_view: false,           // Akku-Gehäuse in Perspektive statt Balken/Tabelle
+            battery_shape: 'standing',          // 'standing' (Schrank) | 'lying' (Truhe)
+            battery_columns: 0,                 // Zellen pro Reihe, 0 = automatisch
+            battery_case_color: '#3b4754',      // Gehäusefarbe (hex)
+            balance_type: 'active',             // 'active': Ladung fließt zwischen Zellen | 'passive': Wärme an der Zelle
+            show_balance_icon: true,            // Blitz an balancierenden Zellen (Tabelle + Akku-Ansicht)
             enable_animations: true,
             min_voltage: 2.60,
             max_voltage: 3.65,
@@ -829,8 +862,8 @@ class BmsBatteryCellsCard extends HTMLElement {
         const style = `
             <style>
                 :host { display: block; --cell-gap: ${cell_gap}px; --badge-bg-color: rgba(0, 0, 0, 0.5); --val-display: ${valDisplay}; --name-fs: ${nameFontSize}; --name-pad: ${namePadding}; --bar-border-width: ${borderWidth}; --main-display: ${show_as_table || hide_bars ? 'none' : 'flex'}; --main-direction: ${horizontal_layout ? 'column' : 'row'}; --bar-transition: ${horizontal_layout ? 'width' : 'height'} 0.4s ease-out; --legend-direction: ${horizontal_layout ? 'row' : 'column'}; --legend-align: ${horizontal_layout ? 'space-between' : 'space-between'}; --legend-border: ${horizontal_layout ? 'none' : '1px solid rgba(255,255,255,0.1)'}; --legend-border-top: ${horizontal_layout ? '1px solid rgba(255,255,255,0.1)' : 'none'}; }
-                ha-card { display: flex; flex-direction: column; z-index: 0; height: ${(hide_bars || horizontal_layout || show_as_table) ? 'auto' : card_height + 'px'}; padding: ${Number.isFinite(Number(container_padding)) ? Number(container_padding) : 16}px; box-sizing: border-box; position: relative; color: ${colors.text}; overflow: hidden; }
-                .header.card-header { display: grid; grid-template-areas: "title stats" "subinfo stats"; grid-template-columns: 1fr auto; align-items: center; margin-bottom: 12px; flex-shrink: 0; padding-bottom: 8px; border-bottom: ${(hide_bars && !show_as_table) ? 'none' : '1px solid rgba(255,255,255,0.05)'}; }
+                ha-card { display: flex; flex-direction: column; z-index: 0; height: ${(this._config.show_battery_view || hide_bars || horizontal_layout || show_as_table) ? 'auto' : card_height + 'px'}; padding: ${Number.isFinite(Number(container_padding)) ? Number(container_padding) : 16}px; box-sizing: border-box; position: relative; color: ${colors.text}; overflow: hidden; }
+                .header.card-header { display: grid; grid-template-areas: "title stats" "subinfo stats"; grid-template-columns: 1fr auto; align-items: center; margin-bottom: 12px; flex-shrink: 0; padding-bottom: 8px; border-bottom: ${(hide_bars && !show_as_table && !this._config.show_battery_view) ? 'none' : '1px solid rgba(255,255,255,0.05)'}; }
                 .title { grid-area: title; font-size: 1.3rem; font-weight: 500; letter-spacing: 0.5px; margin-top: -4px; }			
 				.sub-info-row { grid-area: subinfo; display: flex; gap: 12px; align-items: center; font-size: 1.125rem; color: var(--secondary-text-color); margin-top: 2px; }
 				.sub-info-item, .stat-item { cursor: pointer; transition: opacity 0.2s; }
@@ -848,6 +881,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .table-item { background: rgba(255,255,255,0.05); border-radius: 6px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid transparent; transition: all 0.2s; }
                 .table-item.min-cell { border-color: #2196f3; background: rgba(33, 150, 243, 0.15); }
                 .table-item.max-cell { border-color: #f44336; background: rgba(244, 67, 54, 0.15); }
+                ${this._tableBalanceCss()}
                 .table-name { font-size: 0.75rem; opacity: 0.7; margin-bottom: 2px; } .table-val { font-size: 0.95rem; font-weight: bold; }
                 .cell-wrapper.cell-item { flex: 1; ${horizontal_layout ? 'height: 50px; min-height: 50px;' : 'height: 100%;'} width: 100%; position: relative; border-radius: 6px; overflow: visible; background: rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; ${horizontal_layout ? 'display: flex; align-items: center; justify-content: flex-start;' : ''} }
                 .cell-wrapper.cell-item.min-cell { box-shadow: 0 0 8px rgba(33, 150, 243, 0.6) inset; border: 1px solid rgba(33, 150, 243, 0.5); }
@@ -866,6 +900,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .cell-val-badge.cell-voltage { background: var(--badge-bg-color); color: #fff; padding: 4px 10px; font-size: 13px; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); display: var(--val-display); white-space: nowrap; }
                 .legend-col { display: flex; flex-direction: var(--legend-direction); justify-content: var(--legend-align); ${horizontal_layout ? 'width: 100%; height: 20px; border-top: var(--legend-border-top); padding-top: 2px;' : 'height: 100%; padding-right: 8px; margin-right: 4px; border-right: var(--legend-border); min-width: 40px;'} font-size: 11px; color: var(--secondary-text-color); text-align: right; font-weight: 500; }
                 ha-icon { --mdc-icon-size: 20px; }
+                ${this._batteryCss()}
                 @media (max-width: 480px) {
                     .header.card-header { grid-template-areas: "title stats" "none subinfo"; grid-template-rows: auto auto; }
                     .sub-info-row { justify-content: flex-end; margin-top: 4px; }
@@ -873,12 +908,14 @@ class BmsBatteryCellsCard extends HTMLElement {
             </style>
         `;
         let containerHtml = '';
-        if (show_as_table) { containerHtml = `<div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}"><span class="table-name">${this._esc(cell.name || (index+1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div>`; } 
+        if (this._config.show_battery_view) { containerHtml = this._renderBatteryHtml(); }
+        else if (show_as_table) { containerHtml = `<div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}">${this._tableBolt()}<span class="table-name">${this._esc(cell.name || (index+1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div>`; } 
         else if (!horizontal_layout) { containerHtml = `<div class="main-container cells-container">${this._config.show_legend ? `<div class="legend-col">${scaleLabels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}${cells.map((cell, index) => this._renderCellHtml(cell, index)).join('')}</div>`; } 
         else { containerHtml = `<div class="main-container cells-container">${cells.map((cell, index) => this._renderCellHtml(cell, index)).join('')}${this._config.show_legend ? `<div class="legend-col">${scaleLabels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}</div>`; }
         const html = `<ha-card><div class="header card-header"><div class="title">${this._esc(title ?? this._localize('card.default_title'))}</div><div class="sub-info-row" id="sub-info-container"></div><div class="stats" id="stats-container"></div></div>${containerHtml}</ha-card>`;
         this.shadowRoot.innerHTML = style + html;
         this._setupTooltips();
+        this._setupBatteryClicks();
     }
 
     _renderCellHtml(cell, index) {
@@ -1063,10 +1100,15 @@ class BmsBatteryCellsCard extends HTMLElement {
             } else idx += removeElement(statsContainer, 'stat-avg');
         }
 
-        // --- CELLS UPDATE (Table or Bars) ---
+        // --- CELLS UPDATE (Battery, Table or Bars) ---
+        if (this._config.show_battery_view) {
+            this._updateBatteryView(cellValues, minV, maxV, minIdx, maxIdx, wattVal);
+            return;
+        }
         if (hide_bars && !show_as_table) return;
 
         if (show_as_table) {
+            const balancingCells = this._balancingCells(minIdx, maxIdx);
             cells.forEach((cell, index) => {
                 const item = this.shadowRoot.getElementById(`table-item-${index}`);
                 const valLabel = this.shadowRoot.getElementById(`table-val-${index}`);
@@ -1081,19 +1123,14 @@ class BmsBatteryCellsCard extends HTMLElement {
                         if (index === minIdx) item.classList.add('min-cell');
                         if (index === maxIdx) item.classList.add('max-cell');
                     }
+                    item.classList.toggle('balancing', balancingCells[index]);
                 }
             });
             return;
         }
 
         // --- BAR CHART UPDATE ---        
-        const isStandard = (Math.abs(min_voltage - 2.60) < 0.01 && Math.abs(max_voltage - 3.65) < 0.01);
-        let mapPoints = isStandard ? [2.60, 2.80, 3.00, 3.20, 3.40, 3.45, 3.55, 3.65] : [];
-        if (!isStandard) {
-             const range = max_voltage - min_voltage; const step = range / 7;
-             for (let i = 0; i <= 7; i++) mapPoints.push(min_voltage + (step * i));
-        }
-        const segmentSize = 100 / 7;
+        const mapPoints = this._mapPoints();
 
         cells.forEach((cell, index) => {
             const bar = this.shadowRoot.getElementById(`bar-${index}`);
@@ -1111,40 +1148,9 @@ class BmsBatteryCellsCard extends HTMLElement {
                     if (index === maxIdx) wrapper.classList.add('max-cell');
                 }
                 
-                let pct = 0;
-                if (displayValNum > 0) {
-                    if (displayValNum <= mapPoints[0]) pct = 0; else if (displayValNum >= mapPoints[7]) pct = 100;
-                    else {
-                        for (let i = 0; i < 7; i++) {
-                            if (displayValNum >= mapPoints[i] && displayValNum < mapPoints[i+1]) {
-                                 const rel = (displayValNum - mapPoints[i]) / (mapPoints[i+1] - mapPoints[i]);
-                                 pct = (i * segmentSize) + (rel * segmentSize);
-                                 break;
-                            }
-                        }
-                    }
-                }
-                
-                // --- COLOR LOGIC ---
-                let color = '#363694'; // DEBUG Default
-                if (cell_bar_color === 'delta') { // Dynamic Color based on delta
-                    color = this._lerpColor(cell_bar_bottom_color, cell_bar_top_color, displayValNum, minV, maxV);
-                    //console.log('Delta Color:', { displayValNum, minV, maxV, color });
-                }
-                else if (cell_bar_color === 'range') { // Dynamic Color based on mapPoints
-                    color = '#d32f2f'; // Default Red (Below point 1)
-                    if (displayValNum >= mapPoints[6]) color = '#ff7043'; // Orange-Red (High)
-                    else if (displayValNum >= mapPoints[5]) color = '#1565c0'; // Dark Blue
-                    else if (displayValNum >= mapPoints[4]) color = '#42a5f5'; // Blue
-                    else if (displayValNum >= mapPoints[3]) color = '#43a047'; // Green (Center)
-                    else if (displayValNum >= mapPoints[2]) color = '#ffd600'; // Yellow
-                    else if (displayValNum >= mapPoints[1]) color = '#ffa726'; // Orange 
-                }
-                else { // Static Color 
-                    color = cell_bar_color;
-                }
-                bar.style.background = color;
-                
+                const pct = this._cellPercent(displayValNum, mapPoints);
+                bar.style.background = this._cellColor(displayValNum, minV, maxV, mapPoints);
+
                 // --- BAR SIZE LOGIC ---
                 if (horizontal_layout) {
                     bar.style.width = `${pct}%`;
@@ -1164,6 +1170,189 @@ class BmsBatteryCellsCard extends HTMLElement {
                 if (tooltip) tooltip.innerText = displayVal;
             }
         });
+    }
+
+    // Skala der Balken bzw. Füllstände (8 Stützpunkte)
+    _mapPoints() {
+        const { min_voltage, max_voltage } = this._config;
+        const isStandard = (Math.abs(min_voltage - 2.60) < 0.01 && Math.abs(max_voltage - 3.65) < 0.01);
+        if (isStandard) return [2.60, 2.80, 3.00, 3.20, 3.40, 3.45, 3.55, 3.65];
+        const step = (max_voltage - min_voltage) / 7;
+        return Array.from({ length: 8 }, (_, i) => min_voltage + step * i);
+    }
+
+    _cellPercent(value, mapPoints) {
+        if (!(value > 0) || value <= mapPoints[0]) return 0;
+        if (value >= mapPoints[7]) return 100;
+        for (let i = 0; i < 7; i++) {
+            if (value < mapPoints[i + 1]) return (i + (value - mapPoints[i]) / (mapPoints[i + 1] - mapPoints[i])) * 100 / 7;
+        }
+        return 100;
+    }
+
+    _cellColor(value, minV, maxV, mapPoints) {
+        const { cell_bar_color, cell_bar_top_color, cell_bar_bottom_color } = this._config;
+        if (cell_bar_color === 'delta') return this._lerpColor(cell_bar_bottom_color, cell_bar_top_color, value, minV, maxV);
+        if (cell_bar_color !== 'range') return cell_bar_color;
+        if (value >= mapPoints[6]) return '#ff7043'; // Orange-Red (High)
+        if (value >= mapPoints[5]) return '#1565c0'; // Dark Blue
+        if (value >= mapPoints[4]) return '#42a5f5'; // Blue
+        if (value >= mapPoints[3]) return '#43a047'; // Green (Center)
+        if (value >= mapPoints[2]) return '#ffd600'; // Yellow
+        if (value >= mapPoints[1]) return '#ffa726'; // Orange
+        return '#d32f2f'; // Red (Low)
+    }
+
+    // --- BALANCING (Detailansicht, Tabelle, Akku-Ansicht) ---
+    _isStateOn(current, customOn) {
+        if (!current) return false;
+        const cur = String(current).trim().toLowerCase();
+        if (customOn && String(customOn).trim() !== '') return cur === String(customOn).trim().toLowerCase();
+        return ['on', 'true', 'balancing', 'active', '1'].includes(cur);
+    }
+
+    // Pro Zelle: eigener Balancer-Sensor, sonst globaler Balancer -> höchste und niedrigste Zelle
+    _balancingCells(minIdx, maxIdx) {
+        const c = this._config;
+        const global = this._isStateOn(this._getState(c.stat_balance_entity), c.stat_balance_on);
+        return c.cells.map((cell, i) => cell.balance_entity
+            ? this._isStateOn(this._getState(cell.balance_entity))
+            : global && (i === maxIdx || i === minIdx));
+    }
+
+    _tableBolt() {
+        if (this._config.show_balance_icon === false) return '';
+        return '<svg class="table-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>';
+    }
+
+    // Oranger Ring liegt außerhalb des Min/Max-Rahmens, damit beide gleichzeitig sichtbar sind
+    _tableBalanceCss() {
+        const pulse = this._config.enable_animations !== false;
+        return `.table-container { padding: 3px; box-sizing: border-box; }
+                .table-item { position: relative; }
+                .table-item.balancing { box-shadow: 0 0 0 2px #ff9800, 0 0 8px rgba(255, 152, 0, 0.55); }
+                .table-bolt { display: none; position: absolute; top: 3px; right: 2px; width: 14px; height: 14px; fill: #ff9800; }
+                .table-item.balancing .table-bolt { display: block; ${pulse ? 'animation: table-bolt-pulse 1.4s ease-in-out infinite;' : ''} }
+                @keyframes table-bolt-pulse { 50% { opacity: 0.35; } }
+                @media (prefers-reduced-motion: reduce) { .table-item.balancing .table-bolt { animation: none; } }`;
+    }
+
+    // AKKU-ANSICHT (Gehäuse in Perspektive, siehe battery-view.js)
+    // =========================================================================
+    _batteryScene() {
+        const c = this._config;
+        return new BatteryScene(c.cells.length, c.battery_shape, c.battery_columns, c.battery_case_color);
+    }
+
+    _batteryCss() {
+        return this._config.show_battery_view ? this._batteryScene().css(this._config.cell_bar_opacity) : '';
+    }
+
+    _renderBatteryHtml() {
+        const c = this._config;
+        this._scene = this._batteryScene();
+        this._sceneCache = {};
+        if (!c.cells.length) return '<div class="battery-view" id="battery-view"></div>';
+        const svg = this._scene.svg(c.cells, {
+            esc: (v) => this._esc(v),
+            showValues: c.show_values !== false,
+            showSoc: !!c.soc_entity,
+            showIcon: c.show_balance_icon !== false,
+            label: c.title || this._localize('card.default_title')
+        });
+        return `<div class="battery-view" id="battery-view">${svg}</div>`;
+    }
+
+    _setupBatteryClicks() {
+        this.shadowRoot.getElementById('battery-view')?.addEventListener('click', (e) => {
+            const cell = e.target.closest('.bat-cell');
+            if (!cell?.dataset.entity) return;
+            e.stopPropagation();
+            this._fireMoreInfo(cell.dataset.entity);
+        });
+    }
+
+    // Von welcher Zelle zu welcher fließt Ladung? Höhere Zellen geben ab, niedrigere nehmen auf.
+    _balanceFlows(cellValues, balancing, minIdx, maxIdx) {
+        const known = cellValues.filter(v => v > 0);
+        if (known.length < 2 || !balancing.some(Boolean)) return [];
+        const avg = known.reduce((a, b) => a + b, 0) / known.length;
+        const active = balancing.map((on, i) => (on && cellValues[i] > 0 ? i : -1)).filter(i => i >= 0);
+        let sources = active.filter(i => cellValues[i] >= avg);
+        let sinks = active.filter(i => cellValues[i] < avg);
+        if (!sources.length) sources = [maxIdx];
+        if (!sinks.length) sinks = [minIdx];
+        const flows = [];
+        for (let k = 0; k < Math.max(sources.length, sinks.length); k++) {
+            const from = sources[k % sources.length], to = sinks[k % sinks.length];
+            if (from !== to && cellValues[from] > cellValues[to]) flows.push([from, to]);
+        }
+        return flows;
+    }
+
+    _updateBatteryView(cellValues, minV, maxV, minIdx, maxIdx, wattVal) {
+        const view = this.shadowRoot.getElementById('battery-view');
+        const scene = this._scene;
+        const c = this._config;
+        if (!view || !scene || !c.cells.length) return;
+        const get = (id) => this.shadowRoot.getElementById(id);
+        const mapPoints = this._mapPoints();
+        const balancing = this._balancingCells(minIdx, maxIdx);
+        const passive = c.balance_type === 'passive';
+        const flows = passive ? [] : this._balanceFlows(cellValues, balancing, minIdx, maxIdx);
+        const known = cellValues.filter(v => v > 0);
+        const avg = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 0;
+
+        c.cells.forEach((cell, i) => {
+            const el = get(`bat-cell-${i}`);
+            if (!el) return;
+            const v = cellValues[i] || 0;
+            const color = v > 0 ? this._cellColor(v, minV, maxV, mapPoints) : 'transparent';
+            const pct = Math.round(this._cellPercent(v, mapPoints) * 10) / 10;
+            const key = `${v}|${pct}|${color}`;
+            if (this._sceneCache[i] !== key) {
+                this._sceneCache[i] = key;
+                const l = scene.liquid(i, pct);
+                const liquid = get(`bat-liquid-${i}`);
+                liquid.style.setProperty('--lq', color);
+                liquid.querySelector('.lq-front').setAttribute('points', l.front);
+                liquid.querySelectorAll('.lq-side, .lq-shade').forEach(p => p.setAttribute('points', l.side));
+                liquid.querySelectorAll('.lq-top, .lq-gloss').forEach(p => p.setAttribute('points', l.top));
+                get(`bat-clip-poly-${i}`).setAttribute('points', l.front);
+                const val = get(`bat-val-${i}`);
+                if (val) val.textContent = v > 0 ? v.toFixed(3) : '-';
+                get(`bat-title-${i}`).textContent = `${cell.name || (i + 1)}: ${v > 0 ? v.toFixed(3) + ' V' : '-'}`;
+            }
+            el.classList.toggle('min-cell', !!c.show_min_max && v > 0 && i === minIdx);
+            el.classList.toggle('max-cell', !!c.show_min_max && v > 0 && i === maxIdx);
+            el.classList.toggle('balancing', balancing[i]);
+            get(`bat-label-${i}`).classList.toggle('balancing', balancing[i]);
+            el.classList.toggle('heating', passive && balancing[i] && (!!cell.balance_entity || v >= avg));
+            el.classList.toggle('receiving', !balancing[i] && flows.some(f => f[1] === i));
+        });
+
+        const flowKey = flows.map(f => f.join('>')).join(',');
+        if (this._sceneCache.flows !== flowKey) {
+            this._sceneCache.flows = flowKey;
+            get('bat-flows').innerHTML = flows.map(([a, b]) => {
+                const d = scene.flowPath(a, b);
+                return `<path class="bat-flow track" d="${d}"/><path class="bat-flow dots" d="${d}"/>`;
+            }).join('');
+        }
+
+        // Laden/Entladen: Leistung, sonst Strom (gleiche Vorzeichen wie im Rest der Karte)
+        const amps = this._parseNumber(c.total_current_entity);
+        const flow = wattVal !== null ? (Math.abs(wattVal) > 0.1 ? wattVal : 0) : (amps !== null && Math.abs(amps) > 0.05 ? amps : 0);
+        view.classList.toggle('charging', flow > 0);
+        view.classList.toggle('discharging', flow < 0);
+        view.classList.toggle('is-balancing', balancing.some(Boolean));
+        view.classList.toggle('animated', c.enable_animations !== false);
+
+        const soc = this._parseNumber(c.soc_entity);
+        if (c.soc_entity) {
+            view.style.setProperty('--soc-color', soc !== null && soc < 20 ? '#ef5350' : (soc !== null && soc < 50 ? '#ffa726' : '#66bb6a'));
+            for (let k = 0; k < 10; k++) get(`bat-led-${k}`)?.classList.toggle('on', soc !== null && soc > k * 10);
+        }
     }
 
     // DETAILED VIEW (Dashboard)
@@ -1196,9 +1385,10 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .standard-view-wrapper {
                     display: block; margin-top: 0px; 
                     --cell-gap: ${cell_gap}px; --badge-bg-color: rgba(0, 0, 0, 0.5); --val-display: ${valDisplay}; --name-fs: ${nameFontSize}; --name-pad: ${namePadding}; --bar-border-width: ${borderWidth}; --main-display: ${show_as_table || hide_bars ? 'none' : 'flex'}; --main-direction: ${horizontal_layout ? 'column' : 'row'}; --bar-transition: ${horizontal_layout ? 'width' : 'height'} 0.4s ease-out; --legend-direction: ${horizontal_layout ? 'row' : 'column'}; --legend-align: ${horizontal_layout ? 'space-between' : 'space-between'}; --legend-border: ${horizontal_layout ? 'none' : '1px solid rgba(255,255,255,0.1)'}; --legend-border-top: ${horizontal_layout ? '1px solid rgba(255,255,255,0.1)' : 'none'};
-                    height: ${(hide_bars || horizontal_layout || show_as_table) ? 'auto' : '260px'};
+                    height: ${(this._config.show_battery_view || hide_bars || horizontal_layout || show_as_table) ? 'auto' : '260px'};
                     position: relative;
                 }
+                ${this._batteryCss()}
                 /* Hier Kopie des CSS der Standard View */
                 .main-container.cells-container { flex: 1; display: var(--main-display); flex-direction: var(--main-direction); gap: var(--cell-gap); align-items: ${horizontal_layout ? 'stretch' : 'flex-end'}; position: relative; overflow: hidden; height: 100%; }
                 ${horizontal_layout ? '.main-container.cells-container { overflow-y: auto !important; }' : ''}
@@ -1206,6 +1396,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .table-item { background: rgba(255,255,255,0.05); border-radius: 6px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid transparent; transition: all 0.2s; }
                 .table-item.min-cell { border-color: #2196f3; background: rgba(33, 150, 243, 0.15); }
                 .table-item.max-cell { border-color: #f44336; background: rgba(244, 67, 54, 0.15); }
+                ${this._tableBalanceCss()}
                 .table-name { font-size: 0.75rem; opacity: 0.7; margin-bottom: 2px; } .table-val { font-size: 0.95rem; font-weight: bold; }
                 .cell-wrapper.cell-item { flex: 1; ${horizontal_layout ? 'height: 50px; min-height: 50px;' : 'height: 100%;'} width: 100%; position: relative; border-radius: 6px; overflow: visible; background: rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; ${horizontal_layout ? 'display: flex; align-items: center; justify-content: flex-start;' : ''} }
                 .cell-wrapper.cell-item.min-cell { box-shadow: 0 0 8px rgba(33, 150, 243, 0.6) inset; border: 1px solid rgba(33, 150, 243, 0.5); }
@@ -1225,8 +1416,11 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .legend-col { display: flex; flex-direction: var(--legend-direction); justify-content: var(--legend-align); ${horizontal_layout ? 'width: 100%; height: 20px; border-top: var(--legend-border-top); padding-top: 2px;' : 'height: 100%; padding-right: 8px; margin-right: 4px; border-right: var(--legend-border); min-width: 40px;'} font-size: 11px; color: var(--secondary-text-color); text-align: right; font-weight: 500; }
              `;
              
-            if (show_as_table) {
-                standardHtml = `<div class="standard-view-wrapper"><div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}"><span class="table-name">${this._esc(cell.name || (index + 1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div></div>`;
+            if (this._config.show_battery_view) {
+                standardHtml = `<div class="standard-view-wrapper">${this._renderBatteryHtml()}</div>`;
+            }
+            else if (show_as_table) {
+                standardHtml = `<div class="standard-view-wrapper"><div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}">${this._tableBolt()}<span class="table-name">${this._esc(cell.name || (index + 1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div></div>`;
             } 
             else if (!horizontal_layout) {
                 standardHtml = `<div class="standard-view-wrapper"><div class="main-container cells-container">${this._config.show_legend ? `<div class="legend-col">${scaleLabels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}${cells.map((cell, index) => this._renderCellHtml(cell, index)).join('')}</div></div>`;
@@ -1427,6 +1621,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         
         if (show_standard_in_detail) {
             this._setupTooltips();
+            this._setupBatteryClicks();
         }
 
         this.shadowRoot.getElementById('btn-charge')?.addEventListener('click', (e) => {
@@ -1514,16 +1709,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         const setTxt = (id, val) => { const el = this.shadowRoot.getElementById(id); if(el) el.innerHTML = (val !== null && val !== undefined) ? val : '--'; };
         const setStyle = (id, prop, val) => { const el = this.shadowRoot.getElementById(id); if(el) el.style[prop] = val; };
 
-        // --- HELPER FUNCTION DEFINE FIRST ---
-        const isStateOn = (current, customOn) => {
-            if (!current) return false;
-            const curStr = String(current).trim();
-            if (customOn && String(customOn).trim() !== '') { 
-                return curStr.toLowerCase() === String(customOn).trim().toLowerCase(); 
-            }
-            const lower = curStr.toLowerCase();
-            return (lower === 'on' || lower === 'true' || lower === 'balancing');
-        };
+        const isStateOn = (current, customOn) => this._isStateOn(current, customOn);
 
         const vTotal = this._parseNumber(c.total_voltage_entity);
         const iTotal = this._parseNumber(c.total_current_entity);
@@ -1669,22 +1855,15 @@ class BmsBatteryCellsCard extends HTMLElement {
             
             // --- Generate HTML List (Hybrid Logic) ---
             const showResistance = c.cells.some(cell => cell.resistance_entity);
+            const balancingCells = this._balancingCells(minIdx, maxIdx);
             c.cells.forEach((cell, i) => {
                 const v = this._parseNumber(cell.entity);
                 if (v !== null) {
                     const val = this._toVolts(cell.entity, v);
                     const colIdx = i < Math.ceil(c.cells.length/2) ? 0 : 1;
                     
-                    // --- HYBRID BALANCING LOGIC START ---
-                    let isCellBalancing = false;
-                    
-                    if (cell.balance_entity) {
-                        const bState = this._getState(cell.balance_entity);
-                        isCellBalancing = isStateOn(bState); 
-                    } else {
-                        isCellBalancing = isBalGlobal && (i === maxIdx || i === minIdx);
-                    }
-                    
+                    const isCellBalancing = balancingCells[i];
+
                     let balText = 'bal. off';
                     let balStyle = '';
 

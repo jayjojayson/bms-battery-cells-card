@@ -16,6 +16,16 @@ var de = {
         hide_bars: "Balkendiagramme ausblenden (Kompaktmodus)",
         horizontal_layout: "Horizontales Layout (Listenansicht)",
         show_as_table: "Als Tabelle anzeigen (Keine Balken)",
+        show_battery_view: "Akku-Ansicht anzeigen (3D-Optik)",
+        battery_shape: "Form des Akkus",
+        shape_standing: "Stehend (Schrank)",
+        shape_lying: "Liegend (Kiste)",
+        battery_columns: "Zellen pro Reihe (0 = automatisch)",
+        battery_case_color: "Gehäusefarbe",
+        balance_type: "Balancer-Typ",
+        balance_active: "Aktiv (Ladung fließt zwischen Zellen)",
+        balance_passive: "Passiv (Überschuss wird zu Wärme)",
+        show_balance_icon: "Blitzsymbol beim Balancing anzeigen",
         thick_borders: "Dickere Balken-Ränder (2px)",
         enable_animations: "Animationen aktivieren",
         show_cell_voltages: "Spannungswerte anzeigen",
@@ -115,6 +125,16 @@ var en = {
         hide_bars: "Hide Bar Charts (Compact Mode)",
         horizontal_layout: "Horizontal Layout (List View)",
         show_as_table: "Show as Table (No Bars)",
+        show_battery_view: "Show Battery View (3D look)",
+        battery_shape: "Battery shape",
+        shape_standing: "Standing (cabinet)",
+        shape_lying: "Lying (box)",
+        battery_columns: "Cells per row (0 = auto)",
+        battery_case_color: "Case color",
+        balance_type: "Balancer type",
+        balance_active: "Active (charge flows between cells)",
+        balance_passive: "Passive (excess energy becomes heat)",
+        show_balance_icon: "Show lightning icon while balancing",
         thick_borders: "Thicker Bar Borders (2px)",
         enable_animations: "Enable Animations",
         show_cell_voltages: "Show Cell Voltages",
@@ -196,6 +216,115 @@ var en = {
     }
 };
 
+var es = {
+    editor: {
+        title: "Título de la tarjeta",
+        main_sensors: "Sensores principales",
+        soc: "SoC (estado de carga %)",
+        power: "Potencia total (vatios)",
+        voltage: "Tensión total (voltios)",
+        current: "Corriente total (amperios)",
+        drift: "Sensor externo de delta de tensión de celdas (mV)",
+        calc_drift: "Calcular delta (máx.-mín.) internamente",
+        temp: "Temperatura de la batería",
+        display_options: "Visualización y opciones",
+        min_voltage: "Tensión mínima (V)",
+        max_voltage: "Tensión máxima (V)",
+        show_header_values: "Mostrar valores sobre los iconos (cabecera)",
+        hide_bars: "Ocultar gráficos de barras (modo compacto)",
+        horizontal_layout: "Diseño horizontal (vista de lista)",
+        show_as_table: "Mostrar como tabla (sin barras)",
+        show_battery_view: "Mostrar vista de batería (aspecto 3D)",
+        battery_shape: "Forma de la batería",
+        shape_standing: "Vertical (armario)",
+        shape_lying: "Horizontal (caja)",
+        battery_columns: "Celdas por fila (0 = automático)",
+        battery_case_color: "Color de la carcasa",
+        balance_type: "Tipo de balanceador",
+        balance_active: "Activo (la carga fluye entre celdas)",
+        balance_passive: "Pasivo (el exceso se convierte en calor)",
+        show_balance_icon: "Mostrar icono de rayo durante el balanceo",
+        thick_borders: "Bordes de barra más gruesos (2px)",
+        enable_animations: "Activar animaciones",
+        show_cell_voltages: "Mostrar tensiones de las celdas",
+        show_min_max: "Resaltar celdas mín./máx.",
+        show_average: "Mostrar tensión media",
+        cells: "Celdas",
+        add_cell: "Añadir celda",
+        cell_name: "Nombre",
+        cell_entity: "Entidad de tensión",
+        cell_balance_entity: "Entidad de balanceo (opc.)",
+        cell_background_color: "Fondo de la celda",
+        cell_background_opacity: "Opacidad del fondo",
+        cell_bar_color: "Color de la barra",
+        cell_bar_opacity: "Opacidad de la barra",
+        cell_bar_top_color: "Color de la celda máx.",
+        cell_bar_bottom_color: "Color de la celda mín.",
+        pick_color: "Elegir color personalizado",
+
+        // Opciones de la vista detallada
+        show_detailed_view: "Activar vista detallada",
+        show_cell_list: "Mostrar lista de tensiones de las celdas",
+        show_standard_in_detail: "Mostrar vista estándar (barras) abajo",
+        show_charts: "Mostrar gráficos",
+        show_legend: "Mostrar escala de tensión",
+        standard_view_options: "Vista estándar (barras)",
+        colors: "Colores",
+        detailed_sensors: "Sensores de la vista detallada (opcional)",
+        soh: "SoH (estado de salud %)",
+        capacity: "Capacidad (Ah)",
+        cycle_capacity: "Capacidad de ciclo (Ah)",
+        cycles: "Número de ciclos",
+        temp_mos: "Temperatura MOS",
+        show_title_in_detail: "Mostrar título de la tarjeta",
+        show_status: "Mostrar estado general (cargando / descargando / balanceando / en reposo)",
+        balance_led: "Mostrar balanceo como LED en lugar de texto",
+        cell_resistance_entity: "Entidad de resistencia (opc.)",
+        stat_heater: "Calefacción (Switch/Input Boolean/Select)",
+
+        stat_charge: "Carga (Switch/Input Boolean/Select)",
+        stat_discharge: "Descarga (Switch/Input Boolean/Select)",
+        stat_balance: "Balanceo global (Switch/Input Boolean/Select)",
+
+        // Valores de estado personalizados
+        val_on: "Valor para ON (p. ej. 'ON' o 'True')",
+        val_off: "Valor para OFF (p. ej. 'OFF' o 'False')"
+    },
+    card: {
+        default_title: "Celdas de la batería",
+        power: "Potencia",
+        soc: "SoC",
+        temp: "Temp.",
+        delta: "Delta",
+        avg_cell: "Ø celda",
+
+        // Etiquetas de la vista detallada
+        batt_voltage: "Tensión de la batería",
+        delta_cell_vol: "Delta de tensión de celdas",
+        max_cell: "Celda máx.",
+        charge: "Carga",
+        discharge: "Descarga",
+        balance: "Balanceo",
+        heater: "Calefacción",
+        status: "Estado",
+        status_charging: "Cargando",
+        status_discharging: "Descargando",
+        status_balancing: "Balanceando",
+        status_idle: "En reposo",
+        min_cell: "Celda mín.",
+        on: "ON",
+        off: "OFF",
+        soh: "SoH",
+        batt_capacity: "Capacidad de la batería",
+        cycle_capacity: "Capacidad de ciclo",
+        cycle_count: "Número de ciclos",
+        mos_temp: "Temp. MOS",
+        min_temp: "Temp. mín.",
+        max_temp: "Temp. máx.",
+        remain_capacity: "Capacidad restante"
+    }
+};
+
 var fr = {
   editor: {
     title: "Titre de la carte",
@@ -213,6 +342,16 @@ var fr = {
     hide_bars: "Masquer les graphiques en barres (mode compact)",
     horizontal_layout: "Disposition horizontale (vue liste)",
     show_as_table: "Afficher en tableau (sans barres)",
+    show_battery_view: "Afficher la vue batterie (effet 3D)",
+    battery_shape: "Forme de la batterie",
+    shape_standing: "Debout (armoire)",
+    shape_lying: "Couchée (coffre)",
+    battery_columns: "Cellules par rangée (0 = auto)",
+    battery_case_color: "Couleur du boîtier",
+    balance_type: "Type d’équilibreur",
+    balance_active: "Actif (la charge circule entre les cellules)",
+    balance_passive: "Passif (l’excédent est dissipé en chaleur)",
+    show_balance_icon: "Afficher l’éclair pendant l’équilibrage",
     thick_borders: "Bordures de barres plus épaisses (2px)",
     enable_animations: "Activer les animations",
     show_cell_voltages: "Afficher les tensions des cellules",
@@ -317,6 +456,16 @@ var gr = {
         hide_bars: "Απόκρυψη Ραβδογραμμάτων (Συμπαγής Λειτουργία)",
         horizontal_layout: "Οριζόντια Διάταξη (Προβολή Λίστας)",
         show_as_table: "Εμφάνιση ως Πίνακας (Χωρίς Ράβδους)",
+        show_battery_view: "Εμφάνιση προβολής μπαταρίας (όψη 3D)",
+        battery_shape: "Σχήμα μπαταρίας",
+        shape_standing: "Όρθια (ντουλάπι)",
+        shape_lying: "Οριζόντια (κουτί)",
+        battery_columns: "Στοιχεία ανά σειρά (0 = αυτόματα)",
+        battery_case_color: "Χρώμα περιβλήματος",
+        balance_type: "Τύπος εξισορροπητή",
+        balance_active: "Ενεργός (το φορτίο ρέει μεταξύ στοιχείων)",
+        balance_passive: "Παθητικός (η περίσσεια γίνεται θερμότητα)",
+        show_balance_icon: "Εμφάνιση κεραυνού κατά την εξισορρόπηση",
         thick_borders: "Πιο Παχιά Περιγράμματα Ράβδων (2px)",
         enable_animations: "Ενεργοποίηση Κινούμενων Σχεδίων",
         show_cell_voltages: "Εμφάνιση Τάσεων Στοιχείων",
@@ -398,6 +547,115 @@ var gr = {
     }
 };
 
+var pl = {
+    editor: {
+        title: "Tytuł karty",
+        main_sensors: "Główne encje",
+        soc: "SoC (Stan naładowania %)",
+        power: "Moc całkowita (Wat)",
+        voltage: "Napięcie całkowite (Wolt)",
+        current: "Prąd całkowity (Amper)",
+        drift: "Różnica napięć ogniw – encja zewnętrzna (mV)",
+        calc_drift: "Obliczaj deltę (Max–Min) wewnętrznie",
+        temp: "Temperatura baterii",
+        display_options: "Wygląd i opcje",
+        min_voltage: "Napięcie min. (V)",
+        max_voltage: "Napięcie max. (V)",
+        show_header_values: "Pokaż wartości nad ikonami (nagłówek)",
+        hide_bars: "Ukryj słupki (tryb kompaktowy)",
+        horizontal_layout: "Układ poziomy (widok listy)",
+        show_as_table: "Pokaż jako tabelę (bez słupków)",
+        show_battery_view: "Pokaż widok baterii (wygląd 3D)",
+        battery_shape: "Kształt baterii",
+        shape_standing: "Stojąca (szafa)",
+        shape_lying: "Leżąca (skrzynia)",
+        battery_columns: "Ogniwa w rzędzie (0 = automatycznie)",
+        battery_case_color: "Kolor obudowy",
+        balance_type: "Typ balansera",
+        balance_active: "Aktywny (ładunek płynie między ogniwami)",
+        balance_passive: "Pasywny (nadmiar zamienia się w ciepło)",
+        show_balance_icon: "Pokaż ikonę błyskawicy podczas balansowania",
+        thick_borders: "Grubsze obramowanie słupków (2px)",
+        enable_animations: "Włącz animacje",
+        show_cell_voltages: "Pokaż napięcia ogniw",
+        show_min_max: "Wyróżnij ogniwa Min/Max",
+        show_average: "Pokaż średnie napięcie",
+        cells: "Ogniwa",
+        add_cell: "Dodaj ogniwo",
+        cell_name: "Nazwa",
+        cell_entity: "Encja napięcia",
+        cell_balance_entity: "Encja balansera (opcj.)",
+        cell_background_color: "Tło ogniwa",
+        cell_background_opacity: "Przezroczystość tła",
+        cell_bar_color: "Kolor słupka",
+        cell_bar_opacity: "Przezroczystość słupka",
+        cell_bar_top_color: "Kolor ogniwa max",
+        cell_bar_bottom_color: "Kolor ogniwa min",
+        pick_color: "Wybierz własny kolor",
+
+        // Detailed View Options
+        show_detailed_view: "Włącz widok szczegółowy",
+        show_cell_list: "Pokaż listę napięć ogniw",
+        show_standard_in_detail: "Pokaż widok standardowy (słupki) na dole",
+        show_charts: "Pokaż wykresy",
+        show_legend: "Pokaż skalę napięć",
+        standard_view_options: "Widok standardowy (słupki)",
+        colors: "Kolory",
+        detailed_sensors: "Encje widoku szczegółowego (opcjonalne)",
+        soh: "SoH (Kondycja %)",
+        capacity: "Pojemność (Ah)",
+        cycle_capacity: "Pojemność cyklu (Ah)",
+        cycles: "Liczba cykli",
+        temp_mos: "Temp. MOS",
+        show_title_in_detail: "Pokaż tytuł karty",
+        show_status: "Pokaż ogólny status (ładowanie / rozładowywanie / balansowanie / bezczynność)",
+        balance_led: "Pokaż balansowanie jako diodę LED zamiast tekstu",
+        cell_resistance_entity: "Encja rezystancji (opcj.)",
+        stat_heater: "Grzałka (Switch / Input Boolean / Select)",
+
+        stat_charge: "Ładowanie (Switch / Input Boolean / Select)",
+        stat_discharge: "Rozładowywanie (Switch / Input Boolean / Select)",
+        stat_balance: "Balansowanie globalne (Switch / Input Boolean / Select)",
+
+        // Custom State Values
+        val_on: "Wartość dla WŁ. (np. 'ON' lub 'True')",
+        val_off: "Wartość dla WYŁ. (np. 'OFF' lub 'False')"
+    },
+    card: {
+        default_title: "Ogniwa baterii",
+        power: "Moc",
+        soc: "SoC",
+        temp: "Temp.",
+        delta: "Delta",
+        avg_cell: "Ø Ogniwo",
+
+        // Detailed View Labels
+        batt_voltage: "Napięcie baterii",
+        delta_cell_vol: "Delta napięcia ogniw",
+        max_cell: "Ogniwo max",
+        charge: "Ładowanie",
+        discharge: "Rozładowywanie",
+        balance: "Balansowanie",
+        heater: "Grzałka",
+        status: "Status",
+        status_charging: "Ładowanie",
+        status_discharging: "Rozładowywanie",
+        status_balancing: "Balansowanie",
+        status_idle: "Bezczynność",
+        min_cell: "Ogniwo min",
+        on: "WŁ.",
+        off: "WYŁ.",
+        soh: "SoH",
+        batt_capacity: "Pojemność baterii",
+        cycle_capacity: "Pojemność cyklu",
+        cycle_count: "Liczba cykli",
+        mos_temp: "Temp. MOS",
+        min_temp: "Temp. min.",
+        max_temp: "Temp. max.",
+        remain_capacity: "Pozostała pojemność"
+    }
+};
+
 var chart_umd_min$1 = {exports: {}};
 
 /*!
@@ -428,6 +686,329 @@ function requireChart_umd_min () {
 
 requireChart_umd_min();
 
+// Akku-Ansicht: Gehäuse mit Zellen in perspektivischer Darstellung.
+// Kein echtes 3D (kein WebGL/Three.js): Alle Punkte werden einmal beim Rendern auf 2D projiziert
+// und als SVG gezeichnet. Bei neuen Messwerten ändern sich nur Füllstände, Texte und CSS-Klassen.
+
+const DEFAULT_CASE_COLOR = '#3b4754';
+const SCALE = 60; // SVG-Einheiten pro Zellbreite
+
+const SHAPES = {
+    // Schrank: Zellen in Fächern übereinander, alle Vorderseiten frei sichtbar
+    standing: { yaw: 20, pitch: 12, cell: { w: 1, h: 1.12, d: 0.6 }, gapX: 0.16, gapY: 0.26, gapZ: 0, base: 0.62 },
+    // Truhe: Zellreihen hintereinander, Blick von schräg oben
+    lying: { yaw: 9, pitch: 37, cell: { w: 1, h: 1.05, d: 0.55 }, gapX: 0.14, gapY: 0, gapZ: 0.85, base: 0.5 }
+};
+
+const f1 = (n) => Math.round(n * 10) / 10;
+const pts = (list) => list.map(p => `${f1(p[0])},${f1(p[1])}`).join(' ');
+const mix = (a, b, t) => a + (b - a) * t;
+
+const parseHex = (value) => {
+    let v = String(value || '').trim().replace('#', '');
+    if (/^[0-9a-f]{3}$/i.test(v)) v = v.split('').map(c => c + c).join('');
+    if (!/^[0-9a-f]{6}$/i.test(v)) return null;
+    return [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16));
+};
+
+// Farbe aufhellen (t > 0) oder abdunkeln (t < 0)
+const shade = (rgb, t) => {
+    const target = t > 0 ? 255 : 0;
+    return `rgb(${rgb.map(c => Math.round(mix(c, target, Math.abs(t)))).join(',')})`;
+};
+
+const batteryColumns = (count, shape, wanted) => {
+    const n = Math.max(1, count);
+    const w = Math.floor(Number(wanted));
+    if (Number.isFinite(w) && w > 0) return Math.min(w, n);
+    if (shape === 'lying') return n <= 5 ? n : Math.ceil(n / (n <= 16 ? 2 : n <= 24 ? 3 : 4));
+    return n <= 2 ? 1 : n <= 8 ? 2 : n <= 15 ? 3 : n <= 32 ? 4 : Math.ceil(n / 8);
+};
+
+class BatteryScene {
+    constructor(count, shape, columns, caseColor) {
+        this.shape = SHAPES[shape] ? shape : 'standing';
+        this.s = SHAPES[this.shape];
+        this.count = count;
+        this.cols = batteryColumns(count, this.shape, columns);
+        this.rows = Math.max(1, Math.ceil(count / this.cols));
+        this.rgb = parseHex(caseColor) || parseHex(DEFAULT_CASE_COLOR);
+        this._layout();
+    }
+
+    _layout() {
+        const { cell, gapX, gapY, gapZ, base } = this.s;
+        const pad = 0.24;
+        const lying = this.shape === 'lying';
+        const levels = lying ? 1 : this.rows;
+        const depthRows = lying ? this.rows : 1;
+        this.pad = pad;
+        this.W = pad * 2 + this.cols * cell.w + (this.cols - 1) * gapX;
+        this.H = base + (lying ? cell.h + 0.22 : pad * 0.5 + levels * (cell.h + gapY));
+        this.padZ = lying ? pad : 0.1;
+        this.D = this.padZ * 2 + depthRows * cell.d + (depthRows - 1) * gapZ;
+
+        const rad = Math.PI / 180;
+        this.cy = Math.cos(this.s.yaw * rad); this.sy = Math.sin(this.s.yaw * rad);
+        this.cp = Math.cos(this.s.pitch * rad); this.sp = Math.sin(this.s.pitch * rad);
+        this.dist = 3.4 * Math.max(this.W, this.H, this.D, 4);
+        this.ox = 0; this.oy = 0;
+
+        // Zeichenfläche an Gehäuse und Kabel anpassen
+        const corners = this._shadow();
+        [0, this.W].forEach(x => [0, this.H].forEach(y => [0, this.D].forEach(z => corners.push(this.p(x, y, z)))));
+        const top = Math.min(...corners.map(c => c[1])) - 0.62 * SCALE;
+        const left = Math.min(...corners.map(c => c[0])) - 8;
+        const right = Math.max(...corners.map(c => c[0])) + 8;
+        const bottom = Math.max(...corners.map(c => c[1])) + 14;
+        this.ox = -left; this.oy = -top;
+        this.width = Math.ceil(right - left);
+        this.height = Math.ceil(bottom - top);
+    }
+
+    _shadow() {
+        const { W, D } = this;
+        return [this.p(-0.12, 0, -0.1), this.p(W + 0.12, 0, -0.1), this.p(W + 0.2, 0, D + 0.12), this.p(0, 0, D + 0.12)];
+    }
+
+    // 3D-Punkt (x rechts, y oben, z nach hinten) -> SVG-Koordinate
+    p(x, y, z) {
+        const X = x - this.W / 2, Y = y - this.H / 2, Z = z - this.D / 2;
+        const x1 = X * this.cy + Z * this.sy;
+        const z1 = -X * this.sy + Z * this.cy;
+        const y1 = Y * this.cp + z1 * this.sp;
+        const z2 = -Y * this.sp + z1 * this.cp;
+        const k = SCALE * this.dist / (this.dist + z2);
+        return [x1 * k + this.ox, -y1 * k + this.oy];
+    }
+
+    cellBox(i) {
+        const { cell, gapX, gapY, gapZ, base } = this.s;
+        const col = i % this.cols, row = Math.floor(i / this.cols);
+        const x = this.pad + col * (cell.w + gapX);
+        if (this.shape === 'lying') {
+            // Reihe 1 liegt hinten -> gelesen wird wie gewohnt von oben links nach unten rechts
+            return { x, y: base + 0.02, z: this.padZ + (this.rows - 1 - row) * (cell.d + gapZ), ...cell };
+        }
+        return { x, y: base + 0.06 + (this.rows - 1 - row) * (cell.h + gapY), z: this.padZ, ...cell };
+    }
+
+    // Hintere Zellen zuerst zeichnen, dann untere, dann linke
+    drawOrder() {
+        return Array.from({ length: this.count }, (_, i) => i).sort((a, b) => {
+            const A = this.cellBox(a), B = this.cellBox(b);
+            return (B.z - A.z) || (A.y - B.y) || (A.x - B.x);
+        });
+    }
+
+    faces(b, y0 = b.y, y1 = b.y + b.h) {
+        const { x, z, w, d } = b;
+        return {
+            front: [this.p(x, y1, z), this.p(x + w, y1, z), this.p(x + w, y0, z), this.p(x, y0, z)],
+            side: [this.p(x + w, y1, z), this.p(x + w, y1, z + d), this.p(x + w, y0, z + d), this.p(x + w, y0, z)],
+            top: [this.p(x, y1, z), this.p(x, y1, z + d), this.p(x + w, y1, z + d), this.p(x + w, y1, z)]
+        };
+    }
+
+    // Matrix, die ein flaches 100er-Raster auf die Zellvorderseite legt (für Text und Symbole)
+    frontMatrix(b) {
+        const [a, r, , l] = this.faces(b).front;
+        const H = b.h * 100;
+        return `matrix(${[(r[0] - a[0]) / 100, (r[1] - a[1]) / 100, (l[0] - a[0]) / H, (l[1] - a[1]) / H].map(n => n.toFixed(4)).join(' ')} ${f1(a[0])} ${f1(a[1])})`;
+    }
+
+    liquid(i, pct) {
+        const b = this.cellBox(i);
+        const inner = b.h * 0.96;
+        const level = b.y + Math.max(0.02, inner * Math.min(100, Math.max(0, pct)) / 100);
+        const f = this.faces(b, b.y, level);
+        return { front: pts(f.front), side: pts(f.side), top: pts(f.top) };
+    }
+
+    // Ankerpunkt für Balancing-Linien
+    anchor(i) {
+        const b = this.cellBox(i);
+        return this.shape === 'lying'
+            ? this.p(b.x + b.w / 2, b.y + b.h, b.z + b.d / 2)
+            : this.p(b.x + b.w / 2, b.y + b.h * 0.96, b.z);
+    }
+
+    flowPath(from, to) {
+        const a = this.anchor(from), b = this.anchor(to);
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        const lift = 16 + Math.hypot(dx, dy) * 0.24;
+        // Bei übereinander liegenden Zellen seitlich ausweichen, damit der Bogen sichtbar bleibt
+        const bend = Math.abs(dx) < SCALE * 0.6 ? SCALE * 0.55 : 0;
+        return `M${f1(a[0])} ${f1(a[1])} Q${f1(a[0] + dx / 2 + bend)} ${f1(Math.min(a[1], b[1]) + Math.abs(dy) * (bend ? 0.5 : 0) - (bend ? 0 : lift))} ${f1(b[0])} ${f1(b[1])}`;
+    }
+
+    svg(cells, opts) {
+        const { esc, showValues, showSoc, showIcon, label } = opts;
+        const { W, H, D, rgb } = this;
+        const base = this.s.base;
+        const lying = this.shape === 'lying';
+        const poly = (list, fill, extra = '') => `<polygon points="${pts(list)}" fill="${fill}" ${extra}/>`;
+        const P = (x, y, z) => this.p(x, y, z);
+        const edge = shade(rgb, 0.35);
+        const out = [];
+
+        // --- Schatten, Innenraum ---
+        out.push(poly(this._shadow(), 'rgba(0,0,0,0.28)', 'class="bat-shadow"'));
+        out.push(poly([P(0, H, D), P(W, H, D), P(W, base, D), P(0, base, D)], 'url(#bat-back)'));
+        out.push(poly([P(0, H, 0), P(0, H, D), P(0, base, D), P(0, base, 0)], shade(rgb, -0.5)));
+        out.push(poly([P(0, base, 0), P(0, base, D), P(W, base, D), P(W, base, 0)], shade(rgb, -0.42)));
+        if (!lying) {
+            // Fachböden
+            const t = 0.05;
+            for (let r = 1; r < this.rows; r++) {
+                const y = this.cellBox(r * this.cols - 1).y - 0.06;
+                out.push(poly([P(0, y, 0), P(0, y, D), P(W, y, D), P(W, y, 0)], shade(rgb, -0.3)));
+                out.push(poly([P(0, y, 0), P(W, y, 0), P(W, y - t, 0), P(0, y - t, 0)], shade(rgb, 0.08)));
+            }
+        }
+
+        // --- Kabel und Pole (hinten oben) ---
+        const cable = (x, color, id) => {
+            const z = lying ? D : D * 0.5;
+            const a = P(x, H, z);
+            const up = 0.5 * SCALE;
+            const d = `M${f1(a[0])} ${f1(a[1])} C${f1(a[0])} ${f1(a[1] - up)} ${f1(a[0] + 10)} ${f1(a[1] - up * 0.5)} ${f1(a[0] + 14)} ${f1(a[1] - up * 1.15)}`;
+            return `<path d="${d}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"/><path class="bat-current" id="bat-current-${id}" d="${d}"/>`;
+        };
+        const cables = cable(W * 0.72, '#8e2424', 'pos') + cable(W * 0.86, '#56636f', 'neg');
+        if (lying) out.push(cables);
+
+        // --- Zellen ---
+        const labels = [];
+        this.drawOrder().forEach(i => {
+            const cell = cells[i];
+            const b = this.cellBox(i);
+            const f = this.faces(b);
+            const h = b.h * 100;
+            const full = String(cell.name || (i + 1));
+            const name = full.length > 6 ? full.slice(0, 5) + '…' : full;
+            const l = this.liquid(i, 0);
+            const terminal = (tx, color) => {
+                const c = P(b.x + b.w * tx, b.y + b.h, b.z + b.d / 2);
+                return `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="5.4" ry="${lying ? 3.4 : 1.9}" fill="${shade(parseHex(color), -0.35)}"/><ellipse cx="${f1(c[0])}" cy="${f1(c[1] - 2.6)}" rx="5.4" ry="${lying ? 3.4 : 1.9}" fill="${color}"/>`;
+            };
+            out.push(`<g class="bat-cell" id="bat-cell-${i}" data-entity="${esc(cell.entity || '')}"><title id="bat-title-${i}">${esc(full)}</title>`
+                + poly(f.front, 'rgba(8,12,17,0.72)') + poly(f.side, 'rgba(4,7,10,0.8)')
+                + `<g class="bat-liquid" id="bat-liquid-${i}"><polygon class="lq-side" points="${l.side}"/><polygon class="lq-shade" points="${l.side}"/><polygon class="lq-front" points="${l.front}"/><polygon class="lq-top" points="${l.top}"/><polygon class="lq-gloss" points="${l.top}"/></g>`
+                + `<clipPath id="bat-clip-${i}"><polygon id="bat-clip-poly-${i}" points="${l.front}"/></clipPath>`
+                + `<g clip-path="url(#bat-clip-${i})"><g transform="${this.frontMatrix(b)}"><rect class="bat-shimmer" x="-5" y="0" width="110" height="${f1(h)}" fill="url(#bat-shimmer)"/></g></g>`
+                + poly(f.top, 'rgba(255,255,255,0.13)', 'class="bat-glass"') + poly(f.side, 'rgba(255,255,255,0.05)', 'class="bat-glass"') + poly(f.front, 'url(#bat-glass)', 'class="bat-glass"')
+                + terminal(0.27, '#e57373') + terminal(0.73, '#90a4ae')
+                + `<g transform="${this.frontMatrix(b)}">`
+                + `<rect class="bat-ring-bal" x="-5" y="-5" width="110" height="${f1(h + 10)}" rx="7"/><rect class="bat-ring" x="1.5" y="1.5" width="97" height="${f1(h - 3)}" rx="4"/></g>`
+                + `<g class="bat-heat" transform="translate(${this.anchor(i).map(f1).join(' ')})"><path d="M-9 -4 q-4 -5 0 -10 t0 -10"/><path d="M0 -4 q-4 -5 0 -10 t0 -10"/><path d="M9 -4 q-4 -5 0 -10 t0 -10"/></g></g>`);
+            labels.push(`<g class="bat-label" id="bat-label-${i}" transform="${this.frontMatrix(b)}"><text class="bat-name" x="9" y="24">${esc(name)}</text>`
+                + (showIcon ? `<path class="bat-bolt" d="M84 5 L70 25 H79 L75 39 L92 18 H82 L88 5 Z"/>` : '')
+                + (showValues ? `<rect class="bat-badge" x="7" y="${f1(h * 0.5 - 17)}" width="86" height="34" rx="10"/><text class="bat-val" id="bat-val-${i}" x="50" y="${f1(h * 0.5 + 9.5)}">-</text>` : '')
+                + '</g>');
+        });
+
+        // --- Gehäuse außen ---
+        const glassEdge = `stroke="${edge}" stroke-width="2.2" stroke-linejoin="round"`;
+        if (lying) {
+            out.push(poly([P(W, H, 0), P(W, H, D), P(W, base, D), P(W, base, 0)], 'rgba(190,220,255,0.07)', `${glassEdge} pointer-events="none"`));
+            out.push(poly([P(0, H, 0), P(W, H, 0), P(W, base, 0), P(0, base, 0)], 'rgba(190,220,255,0.05)', `${glassEdge} pointer-events="none"`));
+            out.push(poly([P(0, H, 0), P(0, H, D), P(W, H, D), P(W, H, 0)], 'none', `${glassEdge} pointer-events="none"`));
+            out.push(poly([P(W, base, 0), P(W, base, D), P(W, 0, D), P(W, 0, 0)], shade(rgb, -0.35)));
+        } else {
+            out.push(poly([P(W, H, 0), P(W, H, D), P(W, 0, D), P(W, 0, 0)], 'url(#bat-side)'));
+            out.push(poly([P(0, H, 0), P(0, H, D), P(W, H, D), P(W, H, 0)], shade(rgb, 0.22)));
+            out.push(poly([P(0, H, 0), P(W, H, 0), P(W, base, 0), P(0, base, 0)], 'none', `stroke="${shade(rgb, 0.12)}" stroke-width="4" stroke-linejoin="round" pointer-events="none"`));
+            out.push(cables);
+        }
+        out.push(poly([P(0, base, 0), P(W, base, 0), P(W, 0, 0), P(0, 0, 0)], 'url(#bat-front)'));
+
+        // --- Sockel: Ladestand als LED-Leiste ---
+        const y0 = base * 0.36, y1 = base * 0.62;
+        if (showSoc) {
+            const n = 10, x0 = this.pad, span = Math.min(W - this.pad * 2 - 0.3, Math.max(2, W * 0.62)), step = span / n;
+            for (let k = 0; k < n; k++) {
+                const xa = x0 + k * step, xb = xa + step * 0.72;
+                out.push(poly([P(xa, y1, 0), P(xb, y1, 0), P(xb, y0, 0), P(xa, y0, 0)], 'rgba(0,0,0,0.45)', `class="bat-led" id="bat-led-${k}"`));
+            }
+        }
+        const led = P(W - this.pad, (y0 + y1) / 2, 0);
+        out.push(`<circle class="bat-status" id="bat-status" cx="${f1(led[0])}" cy="${f1(led[1])}" r="5"/>`);
+        // --- Balancing-Linien (werden bei Bedarf gefüllt), darüber die Beschriftung ---
+        out.push(`<g id="bat-flows"></g><g class="bat-labels">${labels.join('')}</g>`);
+
+        return `<svg class="battery-svg ${this.shape}" viewBox="0 0 ${this.width} ${this.height}" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid meet">
+            <defs>
+                <linearGradient id="bat-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(rgb, 0.16)}"/><stop offset="1" stop-color="${shade(rgb, -0.12)}"/></linearGradient>
+                <linearGradient id="bat-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(rgb, -0.2)}"/><stop offset="1" stop-color="${shade(rgb, -0.42)}"/></linearGradient>
+                <linearGradient id="bat-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(rgb, -0.6)}"/><stop offset="1" stop-color="${shade(rgb, -0.74)}"/></linearGradient>
+                <linearGradient id="bat-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="bat-shimmer" x1="0" y1="0" x2="0" y2="1"><stop offset="0.2" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.42"/><stop offset="0.8" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            </defs>${out.join('')}</svg>`;
+    }
+
+    css(opacity) {
+        const o = Math.min(1, Math.max(0, Number(opacity)));
+        // Stehende Gehäuse in breiten Karten nicht riesig werden lassen
+        const maxH = this.shape === 'standing' ? Math.min(900, 170 + this.rows * 88) : Math.min(560, 200 + this.cols * 70);
+        return `
+            .battery-view { width: 100%; display: flex; justify-content: center; }
+            .battery-svg { width: 100%; height: auto; max-height: ${maxH}px; display: block; overflow: visible; }
+            .bat-cell { cursor: pointer; }
+            .bat-liquid polygon { fill: var(--lq, #43a047); }
+            .bat-liquid { opacity: ${Number.isFinite(o) ? Math.min(1, o + 0.25) : 0.85}; }
+            .bat-liquid .lq-shade { fill: rgba(0,0,0,0.38); }
+            .bat-liquid .lq-gloss { fill: rgba(255,255,255,0.32); }
+            .bat-glass { stroke: rgba(255,255,255,0.3); stroke-width: 0.9; stroke-linejoin: round; }
+            .bat-cell:hover .bat-glass { stroke: rgba(255,255,255,0.75); }
+            .bat-name { font: 700 20px sans-serif; fill: #fff; opacity: 0.85; }
+            .bat-badge { fill: rgba(0,0,0,0.55); }
+            .bat-val { font: 700 27px sans-serif; fill: #fff; text-anchor: middle; }
+            .bat-ring, .bat-ring-bal { fill: none; stroke: none; }
+            .bat-cell.max-cell .bat-ring { stroke: #f44336; stroke-width: 5; }
+            .bat-cell.min-cell .bat-ring { stroke: #29a3ff; stroke-width: 5; }
+            .bat-cell.balancing .bat-ring-bal { stroke: #ff9800; stroke-width: 6; }
+            .bat-cell.receiving .bat-ring-bal { stroke: #ff9800; stroke-width: 3.5; stroke-dasharray: 9 7; }
+            .bat-bolt { display: none; fill: #ffb300; stroke: rgba(0,0,0,0.65); stroke-width: 2; paint-order: stroke; }
+            .bat-labels { pointer-events: none; }
+            .bat-label.balancing .bat-bolt { display: inline; }
+            .bat-shimmer, .bat-heat { display: none; }
+            .bat-heat path { fill: none; stroke: #ff9800; stroke-width: 2.4; stroke-linecap: round; }
+            .bat-cell.heating .bat-heat { display: inline; pointer-events: none; }
+            .bat-flow { fill: none; pointer-events: none; stroke-linecap: round; }
+            .bat-flow.track { stroke: rgba(255,152,0,0.38); stroke-width: 2.5; }
+            .bat-flow.dots { stroke: #ffc107; stroke-width: 5; stroke-dasharray: 0.1 16; }
+            .bat-current { fill: none; stroke: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 11; }
+            .battery-view.charging .bat-current { stroke: #69f0ae; }
+            .battery-view.discharging .bat-current { stroke: #64b5f6; }
+            .bat-led.on { fill: var(--soc-color, #66bb6a); }
+            .bat-status { fill: rgba(0,0,0,0.45); }
+            .battery-view.charging .bat-status { fill: #00e676; }
+            .battery-view.discharging .bat-status { fill: #42a5f5; }
+            .battery-view.is-balancing .bat-status { fill: #ff9800; }
+            .battery-view.animated .bat-flow.dots { animation: bat-dash 0.9s linear infinite; }
+            .battery-view.animated.charging .bat-current { animation: bat-current 0.8s linear infinite; }
+            .battery-view.animated.discharging .bat-current { animation: bat-current 0.8s linear infinite reverse; }
+            .battery-view.animated.charging .bat-shimmer, .battery-view.animated.discharging .bat-shimmer { display: inline; animation: bat-shimmer 2.2s linear infinite; }
+            .battery-view.animated.discharging .bat-shimmer { animation-direction: reverse; }
+            .battery-view.animated .bat-cell.balancing .bat-ring-bal, .battery-view.animated .bat-label.balancing .bat-bolt { animation: bat-pulse 1.4s ease-in-out infinite; }
+            .battery-view.animated .bat-heat path { animation: bat-heat 1.6s ease-out infinite; }
+            .battery-view.animated .bat-heat path:nth-child(2) { animation-delay: -0.55s; }
+            .battery-view.animated .bat-heat path:nth-child(3) { animation-delay: -1.1s; }
+            @keyframes bat-dash { to { stroke-dashoffset: -16.1; } }
+            @keyframes bat-current { to { stroke-dashoffset: 11.1; } }
+            @keyframes bat-shimmer { from { transform: translateY(100%); } to { transform: translateY(-100%); } }
+            @keyframes bat-pulse { 50% { opacity: 0.4; } }
+            @keyframes bat-heat { 0% { transform: translateY(6px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(-9px); opacity: 0; } }
+            .bat-shimmer { transform-box: fill-box; }
+            @media (prefers-reduced-motion: reduce) {
+                .battery-view.animated * { animation: none !important; }
+                .battery-view.animated .bat-shimmer { display: none !important; }
+            }
+        `;
+    }
+}
+
 // Helper um LitElement sicher zu laden
 const LitElement = customElements.get("ha-lit-element") || Object.getPrototypeOf(customElements.get("home-assistant-main"));
 const html = LitElement.prototype.html;
@@ -444,6 +1025,8 @@ const switchSelector = { entity: { domain: ["switch", "input_boolean", "input_se
 const textSelector = { text: {} };
 const voltageSelector = { number: { min: 0, max: 5, step: 0.01, mode: "box", unit_of_measurement: "V" } };
 const opacitySelector = { number: { min: 0, max: 1, step: 0.05, mode: "slider" } };
+const columnsSelector = { number: { min: 0, max: 16, step: 1, mode: "box" } };
+const optionSelector = (options) => ({ select: { options, mode: "dropdown" } });
 const colorSelector = (options) => ({ select: { options, custom_value: true, mode: "dropdown" } });
 
 // Domains, bei denen eigene EIN/AUS-Werte sinnvoll sind (Auswahllisten statt on/off)
@@ -451,7 +1034,7 @@ const CUSTOM_STATE_DOMAINS = ["select", "input_select"];
 
 // Lokalisierung mit Fallback auf Englisch pro Schlüssel (verhindert rohe Keys wie "card.delta")
 // Griechisch: HA meldet "el", PR #14 nutzte "gr" -> beide Codes
-const LANGS = { de, en, fr, el: gr, gr };
+const LANGS = { de, en, es, fr, pl, el: gr, gr };
 const localize = (hass, key) => {
   const code = (hass?.locale?.language || 'en').split('-')[0];
   const lookup = (dict) => key.split('.').reduce((o, i) => (o ? o[i] : undefined), dict);
@@ -699,6 +1282,9 @@ class BmsBatteryCellsCardEditor extends LitElement {
     const detailed = !!c.show_detailed_view;
     // Die Balken-Optionen gelten auch für die Standardansicht unterhalb der Detailansicht
     const showBarOptions = !detailed || !!c.show_standard_in_detail;
+    // Akku-Ansicht ersetzt Balken/Tabelle -> deren Optionen ausblenden
+    const battery = showBarOptions && !!c.show_battery_view;
+    const table = showBarOptions && !battery && !!c.show_as_table;
 
     return html`
       <div class="card-config">
@@ -725,11 +1311,28 @@ class BmsBatteryCellsCardEditor extends LitElement {
               ${this._renderSelector('editor.max_voltage', 'max_voltage', voltageSelector, 3.65)}
             </div>
             ${!detailed ? this._renderSwitch('editor.show_header_values', 'show_values_on_top') : ''}
-            ${this._renderSwitch('editor.show_as_table', 'show_as_table')}
-            ${this._renderSwitch('editor.hide_bars', 'hide_bars')}
-            ${this._renderSwitch('editor.horizontal_layout', 'horizontal_layout')}
-            ${this._renderSwitch('editor.show_legend', 'show_legend', true)}
-            ${this._renderSwitch('editor.thick_borders', 'thicker_borders')}
+            ${this._renderSwitch('editor.show_battery_view', 'show_battery_view')}
+            ${battery ? html`
+              <div class="grid-2">
+                ${this._renderSelector('editor.battery_shape', 'battery_shape', optionSelector([
+                  { value: 'standing', label: this._localize('editor.shape_standing') },
+                  { value: 'lying', label: this._localize('editor.shape_lying') },
+                ]), 'standing')}
+                ${this._renderSelector('editor.balance_type', 'balance_type', optionSelector([
+                  { value: 'active', label: this._localize('editor.balance_active') },
+                  { value: 'passive', label: this._localize('editor.balance_passive') },
+                ]), 'active')}
+                ${this._renderSelector('editor.battery_columns', 'battery_columns', columnsSelector, 0)}
+                ${this._renderColorField('editor.battery_case_color', 'battery_case_color', '#3b4754')}
+              </div>
+            ` : html`
+              ${this._renderSwitch('editor.show_as_table', 'show_as_table')}
+              ${this._renderSwitch('editor.hide_bars', 'hide_bars')}
+              ${this._renderSwitch('editor.horizontal_layout', 'horizontal_layout')}
+              ${this._renderSwitch('editor.show_legend', 'show_legend', true)}
+              ${this._renderSwitch('editor.thick_borders', 'thicker_borders')}
+            `}
+            ${battery || table ? this._renderSwitch('editor.show_balance_icon', 'show_balance_icon', true) : ''}
             ${this._renderSwitch('editor.enable_animations', 'enable_animations', true)}
             ${this._renderSwitch('editor.show_cell_voltages', 'show_values', true)}
             ${this._renderSwitch('editor.show_min_max', 'show_min_max', true)}
@@ -738,8 +1341,10 @@ class BmsBatteryCellsCardEditor extends LitElement {
 
             <span class="sub-header">${this._localize('editor.colors')}</span>
             <div class="grid-2">
-              ${this._renderColorSelect('editor.cell_background_color', 'cell_background_color', ['gradient'], 'gradient', '#1c1c1e')}
-              ${this._renderSelector('editor.cell_background_opacity', 'cell_background_opacity', opacitySelector, 0.25)}
+              ${!battery ? html`
+                ${this._renderColorSelect('editor.cell_background_color', 'cell_background_color', ['gradient'], 'gradient', '#1c1c1e')}
+                ${this._renderSelector('editor.cell_background_opacity', 'cell_background_opacity', opacitySelector, 0.25)}
+              ` : ''}
               ${this._renderColorSelect('editor.cell_bar_color', 'cell_bar_color', ['range', 'delta'], 'range', '#43a047')}
               ${this._renderSelector('editor.cell_bar_opacity', 'cell_bar_opacity', opacitySelector, 0.6)}
               ${c.cell_bar_color === 'delta' ? html`
@@ -758,6 +1363,7 @@ class BmsBatteryCellsCardEditor extends LitElement {
           ${this._renderEntitySelector('editor.current', 'total_current_entity', sensorSelector)}
           ${this._renderEntitySelector('editor.drift', 'cell_diff_sensor', sensorSelector)}
           ${this._renderEntitySelector('editor.temp', 'temp_entity', sensorSelector)}
+          ${!detailed && (battery || table) ? this._renderStateEntity('editor.stat_balance', 'stat_balance_entity', 'stat_balance_on', 'stat_balance_off') : ''}
 
           ${detailed ? html`
             <div class="detailed-options">
@@ -811,7 +1417,7 @@ if (!customElements.get("bms-battery-cells-card-editor")) {
 }
 
 console.log(
-  "%c🔋 BMS Battery Cells Card v_2.0 loaded",
+  "%c🔋 BMS Battery Cells Card v_2.1 loaded",
   "background: #2ecc71; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold;"
 );
 
@@ -850,6 +1456,7 @@ class BmsBatteryCellsCard extends HTMLElement {
 
     getCardSize() {
         if (this._config?.show_detailed_view) return 10;
+        if (this._config?.show_battery_view) return 8;
         return Math.max(2, Math.round((this._config?.card_height || 380) / 50));
     }
 
@@ -907,6 +1514,12 @@ class BmsBatteryCellsCard extends HTMLElement {
             hide_bars: false,
             horizontal_layout: false,
             show_as_table: false,
+            show_battery_view: false,           // Akku-Gehäuse in Perspektive statt Balken/Tabelle
+            battery_shape: 'standing',          // 'standing' (Schrank) | 'lying' (Truhe)
+            battery_columns: 0,                 // Zellen pro Reihe, 0 = automatisch
+            battery_case_color: '#3b4754',      // Gehäusefarbe (hex)
+            balance_type: 'active',             // 'active': Ladung fließt zwischen Zellen | 'passive': Wärme an der Zelle
+            show_balance_icon: true,            // Blitz an balancierenden Zellen (Tabelle + Akku-Ansicht)
             enable_animations: true,
             min_voltage: 2.60,
             max_voltage: 3.65,
@@ -1251,8 +1864,8 @@ class BmsBatteryCellsCard extends HTMLElement {
         const style = `
             <style>
                 :host { display: block; --cell-gap: ${cell_gap}px; --badge-bg-color: rgba(0, 0, 0, 0.5); --val-display: ${valDisplay}; --name-fs: ${nameFontSize}; --name-pad: ${namePadding}; --bar-border-width: ${borderWidth}; --main-display: ${show_as_table || hide_bars ? 'none' : 'flex'}; --main-direction: ${horizontal_layout ? 'column' : 'row'}; --bar-transition: ${horizontal_layout ? 'width' : 'height'} 0.4s ease-out; --legend-direction: ${horizontal_layout ? 'row' : 'column'}; --legend-align: ${horizontal_layout ? 'space-between' : 'space-between'}; --legend-border: ${horizontal_layout ? 'none' : '1px solid rgba(255,255,255,0.1)'}; --legend-border-top: ${horizontal_layout ? '1px solid rgba(255,255,255,0.1)' : 'none'}; }
-                ha-card { display: flex; flex-direction: column; z-index: 0; height: ${(hide_bars || horizontal_layout || show_as_table) ? 'auto' : card_height + 'px'}; padding: ${Number.isFinite(Number(container_padding)) ? Number(container_padding) : 16}px; box-sizing: border-box; position: relative; color: ${colors.text}; overflow: hidden; }
-                .header.card-header { display: grid; grid-template-areas: "title stats" "subinfo stats"; grid-template-columns: 1fr auto; align-items: center; margin-bottom: 12px; flex-shrink: 0; padding-bottom: 8px; border-bottom: ${(hide_bars && !show_as_table) ? 'none' : '1px solid rgba(255,255,255,0.05)'}; }
+                ha-card { display: flex; flex-direction: column; z-index: 0; height: ${(this._config.show_battery_view || hide_bars || horizontal_layout || show_as_table) ? 'auto' : card_height + 'px'}; padding: ${Number.isFinite(Number(container_padding)) ? Number(container_padding) : 16}px; box-sizing: border-box; position: relative; color: ${colors.text}; overflow: hidden; }
+                .header.card-header { display: grid; grid-template-areas: "title stats" "subinfo stats"; grid-template-columns: 1fr auto; align-items: center; margin-bottom: 12px; flex-shrink: 0; padding-bottom: 8px; border-bottom: ${(hide_bars && !show_as_table && !this._config.show_battery_view) ? 'none' : '1px solid rgba(255,255,255,0.05)'}; }
                 .title { grid-area: title; font-size: 1.3rem; font-weight: 500; letter-spacing: 0.5px; margin-top: -4px; }			
 				.sub-info-row { grid-area: subinfo; display: flex; gap: 12px; align-items: center; font-size: 1.125rem; color: var(--secondary-text-color); margin-top: 2px; }
 				.sub-info-item, .stat-item { cursor: pointer; transition: opacity 0.2s; }
@@ -1270,6 +1883,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .table-item { background: rgba(255,255,255,0.05); border-radius: 6px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid transparent; transition: all 0.2s; }
                 .table-item.min-cell { border-color: #2196f3; background: rgba(33, 150, 243, 0.15); }
                 .table-item.max-cell { border-color: #f44336; background: rgba(244, 67, 54, 0.15); }
+                ${this._tableBalanceCss()}
                 .table-name { font-size: 0.75rem; opacity: 0.7; margin-bottom: 2px; } .table-val { font-size: 0.95rem; font-weight: bold; }
                 .cell-wrapper.cell-item { flex: 1; ${horizontal_layout ? 'height: 50px; min-height: 50px;' : 'height: 100%;'} width: 100%; position: relative; border-radius: 6px; overflow: visible; background: rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; ${horizontal_layout ? 'display: flex; align-items: center; justify-content: flex-start;' : ''} }
                 .cell-wrapper.cell-item.min-cell { box-shadow: 0 0 8px rgba(33, 150, 243, 0.6) inset; border: 1px solid rgba(33, 150, 243, 0.5); }
@@ -1288,6 +1902,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .cell-val-badge.cell-voltage { background: var(--badge-bg-color); color: #fff; padding: 4px 10px; font-size: 13px; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); display: var(--val-display); white-space: nowrap; }
                 .legend-col { display: flex; flex-direction: var(--legend-direction); justify-content: var(--legend-align); ${horizontal_layout ? 'width: 100%; height: 20px; border-top: var(--legend-border-top); padding-top: 2px;' : 'height: 100%; padding-right: 8px; margin-right: 4px; border-right: var(--legend-border); min-width: 40px;'} font-size: 11px; color: var(--secondary-text-color); text-align: right; font-weight: 500; }
                 ha-icon { --mdc-icon-size: 20px; }
+                ${this._batteryCss()}
                 @media (max-width: 480px) {
                     .header.card-header { grid-template-areas: "title stats" "none subinfo"; grid-template-rows: auto auto; }
                     .sub-info-row { justify-content: flex-end; margin-top: 4px; }
@@ -1295,12 +1910,14 @@ class BmsBatteryCellsCard extends HTMLElement {
             </style>
         `;
         let containerHtml = '';
-        if (show_as_table) { containerHtml = `<div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}"><span class="table-name">${this._esc(cell.name || (index+1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div>`; } 
+        if (this._config.show_battery_view) { containerHtml = this._renderBatteryHtml(); }
+        else if (show_as_table) { containerHtml = `<div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}">${this._tableBolt()}<span class="table-name">${this._esc(cell.name || (index+1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div>`; } 
         else if (!horizontal_layout) { containerHtml = `<div class="main-container cells-container">${this._config.show_legend ? `<div class="legend-col">${scaleLabels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}${cells.map((cell, index) => this._renderCellHtml(cell, index)).join('')}</div>`; } 
         else { containerHtml = `<div class="main-container cells-container">${cells.map((cell, index) => this._renderCellHtml(cell, index)).join('')}${this._config.show_legend ? `<div class="legend-col">${scaleLabels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}</div>`; }
         const html = `<ha-card><div class="header card-header"><div class="title">${this._esc(title ?? this._localize('card.default_title'))}</div><div class="sub-info-row" id="sub-info-container"></div><div class="stats" id="stats-container"></div></div>${containerHtml}</ha-card>`;
         this.shadowRoot.innerHTML = style + html;
         this._setupTooltips();
+        this._setupBatteryClicks();
     }
 
     _renderCellHtml(cell, index) {
@@ -1485,10 +2102,15 @@ class BmsBatteryCellsCard extends HTMLElement {
             } else idx += removeElement(statsContainer, 'stat-avg');
         }
 
-        // --- CELLS UPDATE (Table or Bars) ---
+        // --- CELLS UPDATE (Battery, Table or Bars) ---
+        if (this._config.show_battery_view) {
+            this._updateBatteryView(cellValues, minV, maxV, minIdx, maxIdx, wattVal);
+            return;
+        }
         if (hide_bars && !show_as_table) return;
 
         if (show_as_table) {
+            const balancingCells = this._balancingCells(minIdx, maxIdx);
             cells.forEach((cell, index) => {
                 const item = this.shadowRoot.getElementById(`table-item-${index}`);
                 const valLabel = this.shadowRoot.getElementById(`table-val-${index}`);
@@ -1503,19 +2125,14 @@ class BmsBatteryCellsCard extends HTMLElement {
                         if (index === minIdx) item.classList.add('min-cell');
                         if (index === maxIdx) item.classList.add('max-cell');
                     }
+                    item.classList.toggle('balancing', balancingCells[index]);
                 }
             });
             return;
         }
 
         // --- BAR CHART UPDATE ---        
-        const isStandard = (Math.abs(min_voltage - 2.60) < 0.01 && Math.abs(max_voltage - 3.65) < 0.01);
-        let mapPoints = isStandard ? [2.60, 2.80, 3.00, 3.20, 3.40, 3.45, 3.55, 3.65] : [];
-        if (!isStandard) {
-             const range = max_voltage - min_voltage; const step = range / 7;
-             for (let i = 0; i <= 7; i++) mapPoints.push(min_voltage + (step * i));
-        }
-        const segmentSize = 100 / 7;
+        const mapPoints = this._mapPoints();
 
         cells.forEach((cell, index) => {
             const bar = this.shadowRoot.getElementById(`bar-${index}`);
@@ -1533,40 +2150,9 @@ class BmsBatteryCellsCard extends HTMLElement {
                     if (index === maxIdx) wrapper.classList.add('max-cell');
                 }
                 
-                let pct = 0;
-                if (displayValNum > 0) {
-                    if (displayValNum <= mapPoints[0]) pct = 0; else if (displayValNum >= mapPoints[7]) pct = 100;
-                    else {
-                        for (let i = 0; i < 7; i++) {
-                            if (displayValNum >= mapPoints[i] && displayValNum < mapPoints[i+1]) {
-                                 const rel = (displayValNum - mapPoints[i]) / (mapPoints[i+1] - mapPoints[i]);
-                                 pct = (i * segmentSize) + (rel * segmentSize);
-                                 break;
-                            }
-                        }
-                    }
-                }
-                
-                // --- COLOR LOGIC ---
-                let color = '#363694'; // DEBUG Default
-                if (cell_bar_color === 'delta') { // Dynamic Color based on delta
-                    color = this._lerpColor(cell_bar_bottom_color, cell_bar_top_color, displayValNum, minV, maxV);
-                    //console.log('Delta Color:', { displayValNum, minV, maxV, color });
-                }
-                else if (cell_bar_color === 'range') { // Dynamic Color based on mapPoints
-                    color = '#d32f2f'; // Default Red (Below point 1)
-                    if (displayValNum >= mapPoints[6]) color = '#ff7043'; // Orange-Red (High)
-                    else if (displayValNum >= mapPoints[5]) color = '#1565c0'; // Dark Blue
-                    else if (displayValNum >= mapPoints[4]) color = '#42a5f5'; // Blue
-                    else if (displayValNum >= mapPoints[3]) color = '#43a047'; // Green (Center)
-                    else if (displayValNum >= mapPoints[2]) color = '#ffd600'; // Yellow
-                    else if (displayValNum >= mapPoints[1]) color = '#ffa726'; // Orange 
-                }
-                else { // Static Color 
-                    color = cell_bar_color;
-                }
-                bar.style.background = color;
-                
+                const pct = this._cellPercent(displayValNum, mapPoints);
+                bar.style.background = this._cellColor(displayValNum, minV, maxV, mapPoints);
+
                 // --- BAR SIZE LOGIC ---
                 if (horizontal_layout) {
                     bar.style.width = `${pct}%`;
@@ -1586,6 +2172,189 @@ class BmsBatteryCellsCard extends HTMLElement {
                 if (tooltip) tooltip.innerText = displayVal;
             }
         });
+    }
+
+    // Skala der Balken bzw. Füllstände (8 Stützpunkte)
+    _mapPoints() {
+        const { min_voltage, max_voltage } = this._config;
+        const isStandard = (Math.abs(min_voltage - 2.60) < 0.01 && Math.abs(max_voltage - 3.65) < 0.01);
+        if (isStandard) return [2.60, 2.80, 3.00, 3.20, 3.40, 3.45, 3.55, 3.65];
+        const step = (max_voltage - min_voltage) / 7;
+        return Array.from({ length: 8 }, (_, i) => min_voltage + step * i);
+    }
+
+    _cellPercent(value, mapPoints) {
+        if (!(value > 0) || value <= mapPoints[0]) return 0;
+        if (value >= mapPoints[7]) return 100;
+        for (let i = 0; i < 7; i++) {
+            if (value < mapPoints[i + 1]) return (i + (value - mapPoints[i]) / (mapPoints[i + 1] - mapPoints[i])) * 100 / 7;
+        }
+        return 100;
+    }
+
+    _cellColor(value, minV, maxV, mapPoints) {
+        const { cell_bar_color, cell_bar_top_color, cell_bar_bottom_color } = this._config;
+        if (cell_bar_color === 'delta') return this._lerpColor(cell_bar_bottom_color, cell_bar_top_color, value, minV, maxV);
+        if (cell_bar_color !== 'range') return cell_bar_color;
+        if (value >= mapPoints[6]) return '#ff7043'; // Orange-Red (High)
+        if (value >= mapPoints[5]) return '#1565c0'; // Dark Blue
+        if (value >= mapPoints[4]) return '#42a5f5'; // Blue
+        if (value >= mapPoints[3]) return '#43a047'; // Green (Center)
+        if (value >= mapPoints[2]) return '#ffd600'; // Yellow
+        if (value >= mapPoints[1]) return '#ffa726'; // Orange
+        return '#d32f2f'; // Red (Low)
+    }
+
+    // --- BALANCING (Detailansicht, Tabelle, Akku-Ansicht) ---
+    _isStateOn(current, customOn) {
+        if (!current) return false;
+        const cur = String(current).trim().toLowerCase();
+        if (customOn && String(customOn).trim() !== '') return cur === String(customOn).trim().toLowerCase();
+        return ['on', 'true', 'balancing', 'active', '1'].includes(cur);
+    }
+
+    // Pro Zelle: eigener Balancer-Sensor, sonst globaler Balancer -> höchste und niedrigste Zelle
+    _balancingCells(minIdx, maxIdx) {
+        const c = this._config;
+        const global = this._isStateOn(this._getState(c.stat_balance_entity), c.stat_balance_on);
+        return c.cells.map((cell, i) => cell.balance_entity
+            ? this._isStateOn(this._getState(cell.balance_entity))
+            : global && (i === maxIdx || i === minIdx));
+    }
+
+    _tableBolt() {
+        if (this._config.show_balance_icon === false) return '';
+        return '<svg class="table-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>';
+    }
+
+    // Oranger Ring liegt außerhalb des Min/Max-Rahmens, damit beide gleichzeitig sichtbar sind
+    _tableBalanceCss() {
+        const pulse = this._config.enable_animations !== false;
+        return `.table-container { padding: 3px; box-sizing: border-box; }
+                .table-item { position: relative; }
+                .table-item.balancing { box-shadow: 0 0 0 2px #ff9800, 0 0 8px rgba(255, 152, 0, 0.55); }
+                .table-bolt { display: none; position: absolute; top: 3px; right: 2px; width: 14px; height: 14px; fill: #ff9800; }
+                .table-item.balancing .table-bolt { display: block; ${pulse ? 'animation: table-bolt-pulse 1.4s ease-in-out infinite;' : ''} }
+                @keyframes table-bolt-pulse { 50% { opacity: 0.35; } }
+                @media (prefers-reduced-motion: reduce) { .table-item.balancing .table-bolt { animation: none; } }`;
+    }
+
+    // AKKU-ANSICHT (Gehäuse in Perspektive, siehe battery-view.js)
+    // =========================================================================
+    _batteryScene() {
+        const c = this._config;
+        return new BatteryScene(c.cells.length, c.battery_shape, c.battery_columns, c.battery_case_color);
+    }
+
+    _batteryCss() {
+        return this._config.show_battery_view ? this._batteryScene().css(this._config.cell_bar_opacity) : '';
+    }
+
+    _renderBatteryHtml() {
+        const c = this._config;
+        this._scene = this._batteryScene();
+        this._sceneCache = {};
+        if (!c.cells.length) return '<div class="battery-view" id="battery-view"></div>';
+        const svg = this._scene.svg(c.cells, {
+            esc: (v) => this._esc(v),
+            showValues: c.show_values !== false,
+            showSoc: !!c.soc_entity,
+            showIcon: c.show_balance_icon !== false,
+            label: c.title || this._localize('card.default_title')
+        });
+        return `<div class="battery-view" id="battery-view">${svg}</div>`;
+    }
+
+    _setupBatteryClicks() {
+        this.shadowRoot.getElementById('battery-view')?.addEventListener('click', (e) => {
+            const cell = e.target.closest('.bat-cell');
+            if (!cell?.dataset.entity) return;
+            e.stopPropagation();
+            this._fireMoreInfo(cell.dataset.entity);
+        });
+    }
+
+    // Von welcher Zelle zu welcher fließt Ladung? Höhere Zellen geben ab, niedrigere nehmen auf.
+    _balanceFlows(cellValues, balancing, minIdx, maxIdx) {
+        const known = cellValues.filter(v => v > 0);
+        if (known.length < 2 || !balancing.some(Boolean)) return [];
+        const avg = known.reduce((a, b) => a + b, 0) / known.length;
+        const active = balancing.map((on, i) => (on && cellValues[i] > 0 ? i : -1)).filter(i => i >= 0);
+        let sources = active.filter(i => cellValues[i] >= avg);
+        let sinks = active.filter(i => cellValues[i] < avg);
+        if (!sources.length) sources = [maxIdx];
+        if (!sinks.length) sinks = [minIdx];
+        const flows = [];
+        for (let k = 0; k < Math.max(sources.length, sinks.length); k++) {
+            const from = sources[k % sources.length], to = sinks[k % sinks.length];
+            if (from !== to && cellValues[from] > cellValues[to]) flows.push([from, to]);
+        }
+        return flows;
+    }
+
+    _updateBatteryView(cellValues, minV, maxV, minIdx, maxIdx, wattVal) {
+        const view = this.shadowRoot.getElementById('battery-view');
+        const scene = this._scene;
+        const c = this._config;
+        if (!view || !scene || !c.cells.length) return;
+        const get = (id) => this.shadowRoot.getElementById(id);
+        const mapPoints = this._mapPoints();
+        const balancing = this._balancingCells(minIdx, maxIdx);
+        const passive = c.balance_type === 'passive';
+        const flows = passive ? [] : this._balanceFlows(cellValues, balancing, minIdx, maxIdx);
+        const known = cellValues.filter(v => v > 0);
+        const avg = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 0;
+
+        c.cells.forEach((cell, i) => {
+            const el = get(`bat-cell-${i}`);
+            if (!el) return;
+            const v = cellValues[i] || 0;
+            const color = v > 0 ? this._cellColor(v, minV, maxV, mapPoints) : 'transparent';
+            const pct = Math.round(this._cellPercent(v, mapPoints) * 10) / 10;
+            const key = `${v}|${pct}|${color}`;
+            if (this._sceneCache[i] !== key) {
+                this._sceneCache[i] = key;
+                const l = scene.liquid(i, pct);
+                const liquid = get(`bat-liquid-${i}`);
+                liquid.style.setProperty('--lq', color);
+                liquid.querySelector('.lq-front').setAttribute('points', l.front);
+                liquid.querySelectorAll('.lq-side, .lq-shade').forEach(p => p.setAttribute('points', l.side));
+                liquid.querySelectorAll('.lq-top, .lq-gloss').forEach(p => p.setAttribute('points', l.top));
+                get(`bat-clip-poly-${i}`).setAttribute('points', l.front);
+                const val = get(`bat-val-${i}`);
+                if (val) val.textContent = v > 0 ? v.toFixed(3) : '-';
+                get(`bat-title-${i}`).textContent = `${cell.name || (i + 1)}: ${v > 0 ? v.toFixed(3) + ' V' : '-'}`;
+            }
+            el.classList.toggle('min-cell', !!c.show_min_max && v > 0 && i === minIdx);
+            el.classList.toggle('max-cell', !!c.show_min_max && v > 0 && i === maxIdx);
+            el.classList.toggle('balancing', balancing[i]);
+            get(`bat-label-${i}`).classList.toggle('balancing', balancing[i]);
+            el.classList.toggle('heating', passive && balancing[i] && (!!cell.balance_entity || v >= avg));
+            el.classList.toggle('receiving', !balancing[i] && flows.some(f => f[1] === i));
+        });
+
+        const flowKey = flows.map(f => f.join('>')).join(',');
+        if (this._sceneCache.flows !== flowKey) {
+            this._sceneCache.flows = flowKey;
+            get('bat-flows').innerHTML = flows.map(([a, b]) => {
+                const d = scene.flowPath(a, b);
+                return `<path class="bat-flow track" d="${d}"/><path class="bat-flow dots" d="${d}"/>`;
+            }).join('');
+        }
+
+        // Laden/Entladen: Leistung, sonst Strom (gleiche Vorzeichen wie im Rest der Karte)
+        const amps = this._parseNumber(c.total_current_entity);
+        const flow = wattVal !== null ? (Math.abs(wattVal) > 0.1 ? wattVal : 0) : (amps !== null && Math.abs(amps) > 0.05 ? amps : 0);
+        view.classList.toggle('charging', flow > 0);
+        view.classList.toggle('discharging', flow < 0);
+        view.classList.toggle('is-balancing', balancing.some(Boolean));
+        view.classList.toggle('animated', c.enable_animations !== false);
+
+        const soc = this._parseNumber(c.soc_entity);
+        if (c.soc_entity) {
+            view.style.setProperty('--soc-color', soc !== null && soc < 20 ? '#ef5350' : (soc !== null && soc < 50 ? '#ffa726' : '#66bb6a'));
+            for (let k = 0; k < 10; k++) get(`bat-led-${k}`)?.classList.toggle('on', soc !== null && soc > k * 10);
+        }
     }
 
     // DETAILED VIEW (Dashboard)
@@ -1618,9 +2387,10 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .standard-view-wrapper {
                     display: block; margin-top: 0px; 
                     --cell-gap: ${cell_gap}px; --badge-bg-color: rgba(0, 0, 0, 0.5); --val-display: ${valDisplay}; --name-fs: ${nameFontSize}; --name-pad: ${namePadding}; --bar-border-width: ${borderWidth}; --main-display: ${show_as_table || hide_bars ? 'none' : 'flex'}; --main-direction: ${horizontal_layout ? 'column' : 'row'}; --bar-transition: ${horizontal_layout ? 'width' : 'height'} 0.4s ease-out; --legend-direction: ${horizontal_layout ? 'row' : 'column'}; --legend-align: ${horizontal_layout ? 'space-between' : 'space-between'}; --legend-border: ${horizontal_layout ? 'none' : '1px solid rgba(255,255,255,0.1)'}; --legend-border-top: ${horizontal_layout ? '1px solid rgba(255,255,255,0.1)' : 'none'};
-                    height: ${(hide_bars || horizontal_layout || show_as_table) ? 'auto' : '260px'};
+                    height: ${(this._config.show_battery_view || hide_bars || horizontal_layout || show_as_table) ? 'auto' : '260px'};
                     position: relative;
                 }
+                ${this._batteryCss()}
                 /* Hier Kopie des CSS der Standard View */
                 .main-container.cells-container { flex: 1; display: var(--main-display); flex-direction: var(--main-direction); gap: var(--cell-gap); align-items: ${horizontal_layout ? 'stretch' : 'flex-end'}; position: relative; overflow: hidden; height: 100%; }
                 ${horizontal_layout ? '.main-container.cells-container { overflow-y: auto !important; }' : ''}
@@ -1628,6 +2398,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .table-item { background: rgba(255,255,255,0.05); border-radius: 6px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid transparent; transition: all 0.2s; }
                 .table-item.min-cell { border-color: #2196f3; background: rgba(33, 150, 243, 0.15); }
                 .table-item.max-cell { border-color: #f44336; background: rgba(244, 67, 54, 0.15); }
+                ${this._tableBalanceCss()}
                 .table-name { font-size: 0.75rem; opacity: 0.7; margin-bottom: 2px; } .table-val { font-size: 0.95rem; font-weight: bold; }
                 .cell-wrapper.cell-item { flex: 1; ${horizontal_layout ? 'height: 50px; min-height: 50px;' : 'height: 100%;'} width: 100%; position: relative; border-radius: 6px; overflow: visible; background: rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; ${horizontal_layout ? 'display: flex; align-items: center; justify-content: flex-start;' : ''} }
                 .cell-wrapper.cell-item.min-cell { box-shadow: 0 0 8px rgba(33, 150, 243, 0.6) inset; border: 1px solid rgba(33, 150, 243, 0.5); }
@@ -1647,8 +2418,11 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .legend-col { display: flex; flex-direction: var(--legend-direction); justify-content: var(--legend-align); ${horizontal_layout ? 'width: 100%; height: 20px; border-top: var(--legend-border-top); padding-top: 2px;' : 'height: 100%; padding-right: 8px; margin-right: 4px; border-right: var(--legend-border); min-width: 40px;'} font-size: 11px; color: var(--secondary-text-color); text-align: right; font-weight: 500; }
              `;
              
-            if (show_as_table) {
-                standardHtml = `<div class="standard-view-wrapper"><div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}"><span class="table-name">${this._esc(cell.name || (index + 1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div></div>`;
+            if (this._config.show_battery_view) {
+                standardHtml = `<div class="standard-view-wrapper">${this._renderBatteryHtml()}</div>`;
+            }
+            else if (show_as_table) {
+                standardHtml = `<div class="standard-view-wrapper"><div class="table-container">${cells.map((cell, index) => `<div class="table-item" id="table-item-${index}">${this._tableBolt()}<span class="table-name">${this._esc(cell.name || (index + 1))}</span><span class="table-val" id="table-val-${index}">-</span></div>`).join('')}</div></div>`;
             } 
             else if (!horizontal_layout) {
                 standardHtml = `<div class="standard-view-wrapper"><div class="main-container cells-container">${this._config.show_legend ? `<div class="legend-col">${scaleLabels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}${cells.map((cell, index) => this._renderCellHtml(cell, index)).join('')}</div></div>`;
@@ -1849,6 +2623,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         
         if (show_standard_in_detail) {
             this._setupTooltips();
+            this._setupBatteryClicks();
         }
 
         this.shadowRoot.getElementById('btn-charge')?.addEventListener('click', (e) => {
@@ -1936,16 +2711,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         const setTxt = (id, val) => { const el = this.shadowRoot.getElementById(id); if(el) el.innerHTML = (val !== null && val !== undefined) ? val : '--'; };
         const setStyle = (id, prop, val) => { const el = this.shadowRoot.getElementById(id); if(el) el.style[prop] = val; };
 
-        // --- HELPER FUNCTION DEFINE FIRST ---
-        const isStateOn = (current, customOn) => {
-            if (!current) return false;
-            const curStr = String(current).trim();
-            if (customOn && String(customOn).trim() !== '') { 
-                return curStr.toLowerCase() === String(customOn).trim().toLowerCase(); 
-            }
-            const lower = curStr.toLowerCase();
-            return (lower === 'on' || lower === 'true' || lower === 'balancing');
-        };
+        const isStateOn = (current, customOn) => this._isStateOn(current, customOn);
 
         const vTotal = this._parseNumber(c.total_voltage_entity);
         const iTotal = this._parseNumber(c.total_current_entity);
@@ -2091,22 +2857,15 @@ class BmsBatteryCellsCard extends HTMLElement {
             
             // --- Generate HTML List (Hybrid Logic) ---
             const showResistance = c.cells.some(cell => cell.resistance_entity);
+            const balancingCells = this._balancingCells(minIdx, maxIdx);
             c.cells.forEach((cell, i) => {
                 const v = this._parseNumber(cell.entity);
                 if (v !== null) {
                     const val = this._toVolts(cell.entity, v);
                     const colIdx = i < Math.ceil(c.cells.length/2) ? 0 : 1;
                     
-                    // --- HYBRID BALANCING LOGIC START ---
-                    let isCellBalancing = false;
-                    
-                    if (cell.balance_entity) {
-                        const bState = this._getState(cell.balance_entity);
-                        isCellBalancing = isStateOn(bState); 
-                    } else {
-                        isCellBalancing = isBalGlobal && (i === maxIdx || i === minIdx);
-                    }
-                    
+                    const isCellBalancing = balancingCells[i];
+
                     let balText = 'bal. off';
                     let balStyle = '';
 

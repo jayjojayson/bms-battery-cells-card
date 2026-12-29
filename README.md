@@ -31,6 +31,7 @@ If you like this custom card, I would really appreciate a star rating ⭐. Thank
   - 📋 **Table View:** Compact grid showing only numbers (no bars)
   - 📃 **List View:** Horizontal layout for a list-like appearance
   - 🎛️ **Detailed View:** A full BMS dashboard view
+  - 📦 **Battery View:** The pack as a standing cabinet or a lying box in perspective, with fill level per cell and animated balancing
 - **Compact Mode:** Option to hide bars and show only header stats
 - **Animations:** Charging (power in) and Discharging (power out) animations on cell bars
 
@@ -73,6 +74,12 @@ If you like this custom card, I would really appreciate a star rating ⭐. Thank
 detailed view:
 
 <img width="96%" height="auto" alt="image" src="https://github.com/jayjojayson/bms-battery-cells-card/blob/main/docs/bms-battery-cells-card-detailed-view.png" />
+
+---
+
+battery view (example data):
+
+<img width="96%" height="auto" alt="image" src="https://github.com/jayjojayson/bms-battery-cells-card/blob/main/docs/bms-battery-cells-card-battery-view.png" />
 
 ---
 
@@ -164,6 +171,15 @@ Although UI configuration is recommended, the map can also be configured manuall
 | `cell_gap`                | `number`  | No       | Gap between individual cells (px).                                 | `4`                 |
 | `show_values`             | `boolean` | No       | Display voltage values inside each cell.                           | `true`              |
 | `show_values_on_top`      | `boolean` | No       | Display statistic values above icons instead of inline.            | `false`             |
+| `show_as_table`           | `boolean` | No       | Table view: only numbers, no bars. Balancing cells get an orange frame. | `false`        |
+| `show_battery_view`       | `boolean` | No       | Battery view: draws the pack in perspective with all cells inside (replaces bars/table). | `false` |
+| `battery_shape`           | `string`  | No       | Battery view: `standing` (cabinet) or `lying` (box).               | `standing`          |
+| `battery_columns`         | `number`  | No       | Battery view: cells per row, `0` = automatic.                      | `0`                 |
+| `battery_case_color`      | `string`  | No       | Battery view: case color (hex).                                    | `#3b4754`           |
+| `balance_type`            | `string`  | No       | Battery view: `active` (charge flows from cell to cell) or `passive` (heat rises from the cell). | `active` |
+| `show_balance_icon`       | `boolean` | No       | Lightning icon on balancing cells (table and battery view).        | `true`              |
+| `cells[].balance_entity`  | `string`  | No       | Balancer sensor of the cell (`on`, `true`, `1`, `balancing` or `active` = balancing). | |
+| `stat_balance_entity`     | `string`  | No       | Global balancer. Without sensors per cell, the highest and lowest cell are marked while it is on. | |
 | `enable_animations`       | `boolean` | No       | Enable charging/discharging animations.                            | `true`              |
 | `min_voltage`             | `number`  | No       | Minimum cell voltage for scaling.                                  | `2.60`              |
 | `max_voltage`             | `number`  | No       | Maximum cell voltage for scaling.                                  | `3.65`              |
