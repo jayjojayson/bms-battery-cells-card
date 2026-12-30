@@ -12,6 +12,9 @@ const SHAPES = {
     lying: { yaw: 9, pitch: 37, cell: { w: 1, h: 1.05, d: 0.55 }, gapX: 0.14, gapY: 0, gapZ: 0.85, base: 0.5 }
 };
 
+// Gleiche Abstufung wie der Hintergrund der Balken (_getCellBackground)
+export const GRADIENT_STOPS = [['#d32f2f', 0], ['#ef5350', 7], ['#ffa726', 14.28], ['#ffd600', 28.57], ['#43a047', 42.85], ['#42a5f5', 57.14], ['#1565c0', 71.42], ['#ff7043', 85.71], ['#ff5722', 100]];
+
 const f1 = (n) => Math.round(n * 10) / 10;
 const pts = (list) => list.map(p => `${f1(p[0])},${f1(p[1])}`).join(' ');
 const mix = (a, b, t) => a + (b - a) * t;
@@ -122,19 +125,28 @@ export class BatteryScene {
         };
     }
 
-    // Matrix, die ein flaches 100er-Raster auf die Zellvorderseite legt (für Text und Symbole)
-    frontMatrix(b) {
-        const [a, r, , l] = this.faces(b).front;
-        const H = b.h * 100;
+    // Matrix, die ein flaches 100er-Raster auf eine Zellfläche legt (für Text, Verlauf, Symbole)
+    faceMatrix([a, r, , l], h) {
+        const H = h * 100;
         return `matrix(${[(r[0] - a[0]) / 100, (r[1] - a[1]) / 100, (l[0] - a[0]) / H, (l[1] - a[1]) / H].map(n => n.toFixed(4)).join(' ')} ${f1(a[0])} ${f1(a[1])})`;
     }
 
+    frontMatrix(b) {
+        return this.faceMatrix(this.faces(b).front, b.h);
+    }
+
+    // Alle sichtbaren Kanten einer Zelle, jede als eigener Teilpfad (saubere Strichelung an den Ecken)
+    edges(b) {
+        const { front: [a, r, br, l], top: [, tl, tr], side: [, , sb] } = this.faces(b);
+        return [[a, r], [r, br], [br, l], [l, a], [a, tl], [tl, tr], [tr, r], [tr, sb], [sb, br]]
+            .map(([p, q]) => `M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`).join('');
+    }
+
+    // Füllstand 0-100 % der Zellhöhe, wie die Balkenhöhe in der Standardansicht
     liquid(i, pct) {
         const b = this.cellBox(i);
-        const inner = b.h * 0.96;
-        const level = b.y + Math.max(0.02, inner * Math.min(100, Math.max(0, pct)) / 100);
-        const f = this.faces(b, b.y, level);
-        return { front: pts(f.front), side: pts(f.side), top: pts(f.top) };
+        const f = this.faces(b, b.y, b.y + b.h * Math.min(100, Math.max(0, pct)) / 100);
+        return { front: pts(f.front), side: pts(f.side), top: pts(f.top), line: pts(f.front.slice(0, 2)) };
     }
 
     // Ankerpunkt für Balancing-Linien
@@ -206,13 +218,14 @@ export class BatteryScene {
             };
             out.push(`<g class="bat-cell" id="bat-cell-${i}" data-entity="${esc(cell.entity || '')}"><title id="bat-title-${i}">${esc(full)}</title>`
                 + poly(f.front, 'rgba(8,12,17,0.72)') + poly(f.side, 'rgba(4,7,10,0.8)')
-                + `<g class="bat-liquid" id="bat-liquid-${i}"><polygon class="lq-side" points="${l.side}"/><polygon class="lq-shade" points="${l.side}"/><polygon class="lq-front" points="${l.front}"/><polygon class="lq-top" points="${l.top}"/><polygon class="lq-gloss" points="${l.top}"/></g>`
+                + [f.front, f.side].map(face => `<g transform="${this.faceMatrix(face, b.h)}"><rect class="bat-track" width="100" height="${f1(h)}"/></g>`).join('')
+                + `<g class="bat-liquid" id="bat-liquid-${i}"><polygon class="lq-side" points="${l.side}"/><polygon class="lq-shade" points="${l.side}"/><polygon class="lq-front" points="${l.front}"/><polygon class="lq-top" points="${l.top}"/><polygon class="lq-gloss" points="${l.top}"/><polyline class="lq-line" points="${l.line}"/></g>`
+                + `<g transform="${this.frontMatrix(b)}"><rect class="bat-glow" width="100" height="${f1(h)}"/></g>`
                 + `<clipPath id="bat-clip-${i}"><polygon id="bat-clip-poly-${i}" points="${l.front}"/></clipPath>`
                 + `<g clip-path="url(#bat-clip-${i})"><g transform="${this.frontMatrix(b)}"><rect class="bat-shimmer" x="-5" y="0" width="110" height="${f1(h)}" fill="url(#bat-shimmer)"/></g></g>`
                 + poly(f.top, 'rgba(255,255,255,0.13)', 'class="bat-glass"') + poly(f.side, 'rgba(255,255,255,0.05)', 'class="bat-glass"') + poly(f.front, 'url(#bat-glass)', 'class="bat-glass"')
                 + terminal(0.27, '#e57373') + terminal(0.73, '#90a4ae')
-                + `<g transform="${this.frontMatrix(b)}">`
-                + `<rect class="bat-ring-bal" x="-5" y="-5" width="110" height="${f1(h + 10)}" rx="7"/><rect class="bat-ring" x="1.5" y="1.5" width="97" height="${f1(h - 3)}" rx="4"/></g>`
+                + `<path class="bat-edges" d="${this.edges(b)}"/>`
                 + `<g class="bat-heat" transform="translate(${this.anchor(i).map(f1).join(' ')})"><path d="M-9 -4 q-4 -5 0 -10 t0 -10"/><path d="M0 -4 q-4 -5 0 -10 t0 -10"/><path d="M9 -4 q-4 -5 0 -10 t0 -10"/></g></g>`);
             labels.push(`<g class="bat-label" id="bat-label-${i}" transform="${this.frontMatrix(b)}"><text class="bat-name" x="9" y="24">${esc(name)}</text>`
                 + (showIcon ? `<path class="bat-bolt" d="M84 5 L70 25 H79 L75 39 L92 18 H82 L88 5 Z"/>` : '')
@@ -254,13 +267,15 @@ export class BatteryScene {
                 <linearGradient id="bat-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(rgb, 0.16)}"/><stop offset="1" stop-color="${shade(rgb, -0.12)}"/></linearGradient>
                 <linearGradient id="bat-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(rgb, -0.2)}"/><stop offset="1" stop-color="${shade(rgb, -0.42)}"/></linearGradient>
                 <linearGradient id="bat-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(rgb, -0.6)}"/><stop offset="1" stop-color="${shade(rgb, -0.74)}"/></linearGradient>
-                <linearGradient id="bat-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="bat-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.1"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.02"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="bat-range" x1="0" y1="1" x2="0" y2="0">${GRADIENT_STOPS.map(([c, o]) => `<stop offset="${o}%" stop-color="${c}"/>`).join('')}</linearGradient>
+                ${[['max', '#f44336'], ['min', '#2196f3']].map(([k, c]) => `<radialGradient id="bat-glow-${k}" cx="0.5" cy="0.5" r="0.72"><stop offset="0.52" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity="0.85"/></radialGradient>`).join('')}
                 <linearGradient id="bat-shimmer" x1="0" y1="0" x2="0" y2="1"><stop offset="0.2" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.42"/><stop offset="0.8" stop-color="#fff" stop-opacity="0"/></linearGradient>
             </defs>${out.join('')}</svg>`;
     }
 
-    css(opacity) {
-        const o = Math.min(1, Math.max(0, Number(opacity)));
+    css({ barOpacity, trackColor, trackOpacity }) {
+        const num = (v, fallback) => (Number.isFinite(Number(v)) ? Math.min(1, Math.max(0, Number(v))) : fallback);
         // Stehende Gehäuse in breiten Karten nicht riesig werden lassen
         const maxH = this.shape === 'standing' ? Math.min(900, 170 + this.rows * 88) : Math.min(560, 200 + this.cols * 70);
         return `
@@ -268,7 +283,12 @@ export class BatteryScene {
             .battery-svg { width: 100%; height: auto; max-height: ${maxH}px; display: block; overflow: visible; }
             .bat-cell { cursor: pointer; }
             .bat-liquid polygon { fill: var(--lq, #43a047); }
-            .bat-liquid { opacity: ${Number.isFinite(o) ? Math.min(1, o + 0.25) : 0.85}; }
+            .bat-liquid { opacity: ${num(barOpacity, 0.6)}; }
+            .bat-liquid .lq-line { fill: none; stroke: rgba(255,255,255,0.6); stroke-width: 1.4; }
+            .bat-track { fill: ${trackColor === 'gradient' ? 'url(#bat-range)' : (trackColor || 'transparent')}; opacity: ${num(trackOpacity, 0.25)}; }
+            .bat-glow { fill: none; }
+            .bat-cell.max-cell .bat-glow { fill: url(#bat-glow-max); }
+            .bat-cell.min-cell .bat-glow { fill: url(#bat-glow-min); }
             .bat-liquid .lq-shade { fill: rgba(0,0,0,0.38); }
             .bat-liquid .lq-gloss { fill: rgba(255,255,255,0.32); }
             .bat-glass { stroke: rgba(255,255,255,0.3); stroke-width: 0.9; stroke-linejoin: round; }
@@ -276,11 +296,10 @@ export class BatteryScene {
             .bat-name { font: 700 20px sans-serif; fill: #fff; opacity: 0.85; }
             .bat-badge { fill: rgba(0,0,0,0.55); }
             .bat-val { font: 700 27px sans-serif; fill: #fff; text-anchor: middle; }
-            .bat-ring, .bat-ring-bal { fill: none; stroke: none; }
-            .bat-cell.max-cell .bat-ring { stroke: #f44336; stroke-width: 5; }
-            .bat-cell.min-cell .bat-ring { stroke: #29a3ff; stroke-width: 5; }
-            .bat-cell.balancing .bat-ring-bal { stroke: #ff9800; stroke-width: 6; }
-            .bat-cell.receiving .bat-ring-bal { stroke: #ff9800; stroke-width: 3.5; stroke-dasharray: 9 7; }
+            .bat-edges { fill: none; stroke: none; stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 5 6; pointer-events: none; }
+            .bat-cell.balancing .bat-edges { stroke: #ff9800; }
+            .bat-cell.receiving .bat-edges { stroke: #40b4ff; }
+            .bat-cell.balancing .bat-glass, .bat-cell.receiving .bat-glass { stroke: none; }
             .bat-bolt { display: none; fill: #ffb300; stroke: rgba(0,0,0,0.65); stroke-width: 2; paint-order: stroke; }
             .bat-labels { pointer-events: none; }
             .bat-label.balancing .bat-bolt { display: inline; }
@@ -303,11 +322,13 @@ export class BatteryScene {
             .battery-view.animated.discharging .bat-current { animation: bat-current 0.8s linear infinite reverse; }
             .battery-view.animated.charging .bat-shimmer, .battery-view.animated.discharging .bat-shimmer { display: inline; animation: bat-shimmer 2.2s linear infinite; }
             .battery-view.animated.discharging .bat-shimmer { animation-direction: reverse; }
-            .battery-view.animated .bat-cell.balancing .bat-ring-bal, .battery-view.animated .bat-label.balancing .bat-bolt { animation: bat-pulse 1.4s ease-in-out infinite; }
+            .battery-view.animated .bat-label.balancing .bat-bolt { animation: bat-pulse 1.4s ease-in-out infinite; }
+            .battery-view.animated .bat-edges { animation: bat-edges 1.1s linear infinite; }
             .battery-view.animated .bat-heat path { animation: bat-heat 1.6s ease-out infinite; }
             .battery-view.animated .bat-heat path:nth-child(2) { animation-delay: -0.55s; }
             .battery-view.animated .bat-heat path:nth-child(3) { animation-delay: -1.1s; }
             @keyframes bat-dash { to { stroke-dashoffset: -16.1; } }
+            @keyframes bat-edges { to { stroke-dashoffset: -11; } }
             @keyframes bat-current { to { stroke-dashoffset: 11.1; } }
             @keyframes bat-shimmer { from { transform: translateY(100%); } to { transform: translateY(-100%); } }
             @keyframes bat-pulse { 50% { opacity: 0.4; } }

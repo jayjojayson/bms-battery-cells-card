@@ -172,7 +172,7 @@ Obwohl die UI-Konfiguration empfohlen wird, kann die Karte auch manuell über de
 | `show_values`             | `boolean` | Nein         | Zeigt die exakten Zellspannungen als Text an.                   | `true`              |
 | `show_values_on_top`      | `boolean` | Nein         | Zeigt Statistikwerte oberhalb der Icons an.                     | `false`             |
 | `show_as_table`           | `boolean` | Nein         | Tabellenansicht: nur Zahlen, keine Balken. Balancierende Zellen erhalten einen orangefarbenen Rahmen. | `false` |
-| `show_battery_view`       | `boolean` | Nein         | Akku-Ansicht: zeichnet den Akku perspektivisch mit allen Zellen im Gehäuse (ersetzt Balken/Tabelle). | `false` |
+| `show_battery_view`       | `boolean` | Nein         | Akku-Ansicht: zeichnet den Akku perspektivisch mit allen Zellen im Gehäuse (ersetzt Balken/Tabelle). Nutzt dieselben Schwellwerte, Farben und Deckkraft wie die Balken. | `false` |
 | `battery_shape`           | `string`  | Nein         | Akku-Ansicht: `standing` (stehend, Schrank) oder `lying` (liegend, Kiste). | `standing` |
 | `battery_columns`         | `number`  | Nein         | Akku-Ansicht: Zellen pro Reihe, `0` = automatisch.              | `0`                 |
 | `battery_case_color`      | `string`  | Nein         | Akku-Ansicht: Gehäusefarbe (Hex).                               | `#3b4754`           |

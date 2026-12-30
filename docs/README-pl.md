@@ -172,7 +172,7 @@ Choć zalecana jest konfiguracja przez interfejs, kartę można skonfigurować r
 | `show_values`                         | `boolean` | Nie      | Wyświetlaj wartości napięć wewnątrz każdego ogniwa.                                                          | `true`                     |
 | `show_values_on_top`                  | `boolean` | Nie      | Wyświetlaj wartości statystyk nad ikonami zamiast w jednej linii z nimi.                                       | `false`                    |
 | `show_as_table`                       | `boolean` | Nie      | Widok tabeli: same liczby, bez słupków. Balansowane ogniwa otrzymują pomarańczową ramkę. | `false` |
-| `show_battery_view`                   | `boolean` | Nie      | Widok baterii: rysuje akumulator w perspektywie ze wszystkimi ogniwami (zamiast słupków/tabeli). | `false` |
+| `show_battery_view`                   | `boolean` | Nie      | Widok baterii: rysuje akumulator w perspektywie ze wszystkimi ogniwami (zamiast słupków/tabeli). Używa tych samych progów, kolorów i przezroczystości co słupki. | `false` |
 | `battery_shape`                       | `string`  | Nie      | Widok baterii: `standing` (stojąca szafa) lub `lying` (leżąca skrzynia). | `standing` |
 | `battery_columns`                     | `number`  | Nie      | Widok baterii: liczba ogniw w rzędzie, `0` = automatycznie. | `0` |
 | `battery_case_color`                  | `string`  | Nie      | Widok baterii: kolor obudowy (HEX). | `#3b4754` |

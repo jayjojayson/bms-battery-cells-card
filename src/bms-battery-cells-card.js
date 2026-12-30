@@ -5,7 +5,7 @@ import fr from './lang-fr.js';
 import gr from './lang-gr.js';
 import pl from './lang-pl.js';
 import './chart.umd.min.js';
-import { BatteryScene } from './battery-view.js';
+import { BatteryScene, GRADIENT_STOPS } from './battery-view.js';
 
 // Helper um LitElement sicher zu laden
 const LitElement = customElements.get("ha-lit-element") || Object.getPrototypeOf(customElements.get("home-assistant-main"));
@@ -339,10 +339,8 @@ class BmsBatteryCellsCardEditor extends LitElement {
 
             <span class="sub-header">${this._localize('editor.colors')}</span>
             <div class="grid-2">
-              ${!battery ? html`
-                ${this._renderColorSelect('editor.cell_background_color', 'cell_background_color', ['gradient'], 'gradient', '#1c1c1e')}
-                ${this._renderSelector('editor.cell_background_opacity', 'cell_background_opacity', opacitySelector, 0.25)}
-              ` : ''}
+              ${this._renderColorSelect('editor.cell_background_color', 'cell_background_color', ['gradient'], 'gradient', '#1c1c1e')}
+              ${this._renderSelector('editor.cell_background_opacity', 'cell_background_opacity', opacitySelector, 0.25)}
               ${this._renderColorSelect('editor.cell_bar_color', 'cell_bar_color', ['range', 'delta'], 'range', '#43a047')}
               ${this._renderSelector('editor.cell_bar_opacity', 'cell_bar_opacity', opacitySelector, 0.6)}
               ${c.cell_bar_color === 'delta' ? html`
@@ -1245,7 +1243,9 @@ class BmsBatteryCellsCard extends HTMLElement {
     }
 
     _batteryCss() {
-        return this._config.show_battery_view ? this._batteryScene().css(this._config.cell_bar_opacity) : '';
+        const c = this._config;
+        if (!c.show_battery_view) return '';
+        return this._batteryScene().css({ barOpacity: c.cell_bar_opacity, trackColor: c.cell_background_color, trackOpacity: c.cell_background_opacity });
     }
 
     _renderBatteryHtml() {
@@ -1318,6 +1318,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 liquid.querySelector('.lq-front').setAttribute('points', l.front);
                 liquid.querySelectorAll('.lq-side, .lq-shade').forEach(p => p.setAttribute('points', l.side));
                 liquid.querySelectorAll('.lq-top, .lq-gloss').forEach(p => p.setAttribute('points', l.top));
+                liquid.querySelector('.lq-line').setAttribute('points', l.line);
                 get(`bat-clip-poly-${i}`).setAttribute('points', l.front);
                 const val = get(`bat-val-${i}`);
                 if (val) val.textContent = v > 0 ? v.toFixed(3) : '-';
@@ -1325,10 +1326,12 @@ class BmsBatteryCellsCard extends HTMLElement {
             }
             el.classList.toggle('min-cell', !!c.show_min_max && v > 0 && i === minIdx);
             el.classList.toggle('max-cell', !!c.show_min_max && v > 0 && i === maxIdx);
-            el.classList.toggle('balancing', balancing[i]);
+            // Kanten gestrichelt: orange = gibt ab bzw. balanciert, blau = nimmt Ladung auf
+            const receiving = flows.some(f => f[1] === i);
+            el.classList.toggle('balancing', balancing[i] && !receiving);
+            el.classList.toggle('receiving', receiving);
             get(`bat-label-${i}`).classList.toggle('balancing', balancing[i]);
             el.classList.toggle('heating', passive && balancing[i] && (!!cell.balance_entity || v >= avg));
-            el.classList.toggle('receiving', !balancing[i] && flows.some(f => f[1] === i));
         });
 
         const flowKey = flows.map(f => f.join('>')).join(',');
@@ -1653,7 +1656,7 @@ class BmsBatteryCellsCard extends HTMLElement {
 
         if (cell_background_color === 'gradient') {
             let direction = horizontal_layout ? 'to right' : 'to top';
-            return "linear-gradient(" + direction + ", #d32f2f 0%, #ef5350 7%, #ffa726 14.28%, #ffd600 28.57%, #43a047 42.85%, #42a5f5 57.14%, #1565c0 71.42%, #ff7043 85.71%, #ff5722 100%)";
+            return `linear-gradient(${direction}, ${GRADIENT_STOPS.map(([color, pos]) => `${color} ${pos}%`).join(', ')})`;
         }
 
         return cell_background_color && cell_background_color.length > 0 ? cell_background_color : 'var(--card-background-color, #1c1c1e)';
